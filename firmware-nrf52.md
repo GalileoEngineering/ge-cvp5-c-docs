@@ -23,7 +23,7 @@ Il circuito di controllo misura costantemente la corrente reale che attraversa l
 Per superare l'attrito meccanico statico (stick-slip) del cursore della valvola proporzionale all'interno del corpo valvola, la centralina sovrappone alla corrente media un segnale di dither a frequenza e ampiezza calibrate:
 
 - **Frequenza di Dither:** Regolabile da **50 Hz a 300 Hz** (valore predefinito standard: **124 Hz**).
-- **Ampiezza di Dither:** Configurabile da **0% a 25%** del fondo scala.
+- **Ampiezza di Dither:** Configurabile da **0% a 20%** (default 10%).
 - **Effetto Funzionale:** Riduce drasticamente l'isteresi idraulica (< 1.5%) e aumenta la sensibilita e la ripetibilita di posizionamento della valvola anche con micro-variazioni di comando.
 
 ---

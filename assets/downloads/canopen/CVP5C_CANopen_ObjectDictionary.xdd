@@ -13,7 +13,7 @@
         <ProfileTechnology>CANopen</ProfileTechnology>
       </ISO15745Reference>
     </ProfileHeader>
-    <ProfileBody xsi:type="ProfileBody_Device_CANopen" formatName="CANopen" formatVersion="1.0" fileName="objdict.xml" fileCreator="Giovanni Gibertoni" fileCreationDate="2024-05-23" fileCreationTime="13:18:36.1039500+02:00" fileModificationDate="2024-05-23" fileModificationTime="13:18:36.1049639+02:00" fileModifiedBy="" fileVersion="1" supportedLanguages="en">
+    <ProfileBody xsi:type="ProfileBody_Device_CANopen" formatName="CANopen" formatVersion="1.0" fileName="objdict.xml" fileCreator="Giovanni Gibertoni" fileCreationDate="2024-05-23" fileCreationTime="13:18:36.1039500+02:00" fileModificationDate="2026-12-15" fileModificationTime="13:18:36.1049639+02:00" fileModifiedBy="" fileVersion="1" supportedLanguages="en">
       <DeviceIdentity>
         <vendorName readOnly="true">Galileo Engineering</vendorName>
         <vendorID>22</vendorID>
@@ -22,7 +22,7 @@
         <productName readOnly="true">CVP-CAN</productName>
         <productID>1</productID>
         <productText readOnly="true">
-          <description lang="en">FileDescription=|EdsVersion=4.0|FileRevision=1|RevisionNum=1</description>
+          <description lang="en">FileDescription=|EdsVersion=4.0|FileRevision=2|RevisionNum=1</description>
         </productText>
         <version versionType="SW" />
         <version versionType="FW" />
@@ -2040,14 +2040,6 @@ Is the ratio between PWM resolution and max current that can be reached on that 
             <defaultValue value="24" />
           </parameter>
           <parameter uniqueID="UID_PARAM_210503" access="readWrite">
-            <label lang="en">Dither_Freq</label>
-            <description lang="en">This Object set the frequency of the dither</description>
-            <denotation>
-              <label lang="en" />
-            </denotation>
-            <defaultValue value="125" />
-          </parameter>
-          <parameter uniqueID="UID_PARAM_210504" access="readWrite">
             <label lang="en">Rqst_EV1_map</label>
             <description lang="en">Request mapping on the EV1. When this bit is set the mapping of the valve EV1 will be perofrmed.</description>
             <denotation>
@@ -2055,13 +2047,21 @@ Is the ratio between PWM resolution and max current that can be reached on that 
             </denotation>
             <defaultValue value="0" />
           </parameter>
-          <parameter uniqueID="UID_PARAM_210505" access="readWrite">
+          <parameter uniqueID="UID_PARAM_210504" access="readWrite">
             <label lang="en">Rqst_EV2_map</label>
             <description lang="en">Request mapping on the EV2. When this bit is set the mapping of the valve EV2 will be perofrmed.</description>
             <denotation>
               <label lang="en" />
             </denotation>
             <defaultValue value="0" />
+          </parameter>
+          <parameter uniqueID="UID_PARAM_210505" access="readWrite">
+            <label lang="en">Dither_Freq</label>
+            <description lang="en">This Object set the frequency of the dither</description>
+            <denotation>
+              <label lang="en" />
+            </denotation>
+            <defaultValue value="124" />
           </parameter>
           <parameter uniqueID="UID_PARAM_2106" access="readWrite">
             <label lang="en">NodeID</label>
@@ -4116,7 +4116,7 @@ Digital output [3] and [6] are active.</description>
         <ProfileTechnology>CANopen</ProfileTechnology>
       </ISO15745Reference>
     </ProfileHeader>
-    <ProfileBody xsi:type="ProfileBody_CommunicationNetwork_CANopen" formatName="CANopen" formatVersion="1.0" fileName="objdict.xml" fileCreator="Giovanni Gibertoni" fileCreationDate="2024-05-23" fileCreationTime="13:18:36.1039500+02:00" fileModificationDate="2024-05-23" fileVersion="1" supportedLanguages="en">
+    <ProfileBody xsi:type="ProfileBody_CommunicationNetwork_CANopen" formatName="CANopen" formatVersion="1.0" fileName="objdict.xml" fileCreator="Giovanni Gibertoni" fileCreationDate="2024-05-23" fileCreationTime="13:18:36.1039500+02:00" fileModificationDate="2026-12-15" fileVersion="1" supportedLanguages="en">
       <ApplicationLayers>
         <CANopenObjectList>
           <CANopenObject index="1000" name="Device type" objectType="7" dataType="0007" lowLimit="" highLimit="" accessType="ro" actualValue="" denotation="" edseditor_extenstion_storagelocation="ROM" edseditor_extension_notifyonchange="false" PDOmapping="no" uniqueIDRef="UID_PARAM_1000" />
@@ -4346,16 +4346,16 @@ Digital output [3] and [6] are active.</description>
             <CANopenSubObject edseditor_extension_notifyonchange="false" subIndex="0000" name="max sub-index" objectType="7" dataType="0006" lowLimit="" highLimit="" accessType="ro" actualValue="" denotation="" PDOmapping="no" uniqueIDRef="UID_PARAM_210200" />
             <CANopenSubObject edseditor_extension_notifyonchange="false" subIndex="0001" name="Ifull" objectType="7" dataType="0006" lowLimit="0" highLimit="3000" accessType="rw" actualValue="" denotation="" PDOmapping="no" uniqueIDRef="UID_PARAM_210201" />
             <CANopenSubObject edseditor_extension_notifyonchange="false" subIndex="0002" name="Ioffs" objectType="7" dataType="0006" lowLimit="0" highLimit="2000" accessType="rw" actualValue="" denotation="" PDOmapping="no" uniqueIDRef="UID_PARAM_210202" />
-            <CANopenSubObject edseditor_extension_notifyonchange="false" subIndex="0003" name="RampUp" objectType="7" dataType="0006" lowLimit="10" highLimit="60000" accessType="rw" actualValue="" denotation="" PDOmapping="no" uniqueIDRef="UID_PARAM_210203" />
-            <CANopenSubObject edseditor_extension_notifyonchange="false" subIndex="0004" name="RampDw" objectType="7" dataType="0006" lowLimit="10" highLimit="60000" accessType="rw" actualValue="" denotation="" PDOmapping="no" uniqueIDRef="UID_PARAM_210204" />
+            <CANopenSubObject edseditor_extension_notifyonchange="false" subIndex="0003" name="RampUp" objectType="7" dataType="0006" lowLimit="10" highLimit="50000" accessType="rw" actualValue="" denotation="" PDOmapping="no" uniqueIDRef="UID_PARAM_210203" />
+            <CANopenSubObject edseditor_extension_notifyonchange="false" subIndex="0004" name="RampDw" objectType="7" dataType="0006" lowLimit="10" highLimit="50000" accessType="rw" actualValue="" denotation="" PDOmapping="no" uniqueIDRef="UID_PARAM_210204" />
             <CANopenSubObject edseditor_extension_notifyonchange="false" subIndex="0005" name="Dither" objectType="7" dataType="0006" lowLimit="0" highLimit="20" accessType="rw" actualValue="" denotation="" PDOmapping="no" uniqueIDRef="UID_PARAM_210205" />
             <CANopenSubObject edseditor_extension_notifyonchange="false" subIndex="0006" name="ConvADC" objectType="7" dataType="0006" lowLimit="" highLimit="" accessType="rw" actualValue="" denotation="" PDOmapping="no" uniqueIDRef="UID_PARAM_210206" />
             <CANopenSubObject edseditor_extension_notifyonchange="false" subIndex="0007" name="NotLinCoef" objectType="7" dataType="0006" lowLimit="" highLimit="" accessType="rw" actualValue="" denotation="" PDOmapping="no" uniqueIDRef="UID_PARAM_210207" />
             <CANopenSubObject edseditor_extension_notifyonchange="false" subIndex="0008" name="SysMode" objectType="7" dataType="0006" lowLimit="" highLimit="" accessType="rw" actualValue="" denotation="" PDOmapping="no" uniqueIDRef="UID_PARAM_210208" />
-            <CANopenSubObject edseditor_extension_notifyonchange="false" subIndex="0009" name="ZeroOffs" objectType="7" dataType="0006" lowLimit="20" highLimit="0" accessType="rw" actualValue="" denotation="" PDOmapping="no" uniqueIDRef="UID_PARAM_210209" />
+            <CANopenSubObject edseditor_extension_notifyonchange="false" subIndex="0009" name="ZeroOffs" objectType="7" dataType="0006" lowLimit="0" highLimit="20" accessType="rw" actualValue="" denotation="" PDOmapping="no" uniqueIDRef="UID_PARAM_210209" />
             <CANopenSubObject edseditor_extension_notifyonchange="false" subIndex="000A" name="CANBits" objectType="7" dataType="0006" lowLimit="8" highLimit="16" accessType="rw" actualValue="" denotation="" PDOmapping="no" uniqueIDRef="UID_PARAM_21020a" />
             <CANopenSubObject edseditor_extension_notifyonchange="false" subIndex="000B" name="CAN_CH" objectType="7" dataType="0006" lowLimit="" highLimit="" accessType="rw" actualValue="" denotation="" PDOmapping="no" uniqueIDRef="UID_PARAM_21020b" />
-            <CANopenSubObject edseditor_extension_notifyonchange="false" subIndex="000C" name="CAN_ID_TARGET_DEV" objectType="7" dataType="0006" lowLimit="1" highLimit="127" accessType="rw" actualValue="" denotation="" PDOmapping="no" uniqueIDRef="UID_PARAM_21020c" />
+            <CANopenSubObject edseditor_extension_notifyonchange="false" subIndex="000C" name="CAN_ID_TARGET_DEV" objectType="7" dataType="0006" lowLimit="0" highLimit="127" accessType="rw" actualValue="" denotation="" PDOmapping="no" uniqueIDRef="UID_PARAM_21020c" />
             <CANopenSubObject edseditor_extension_notifyonchange="false" subIndex="000D" name="CAN_TARGET_FIELD" objectType="7" dataType="0006" lowLimit="" highLimit="" accessType="rw" actualValue="" denotation="" PDOmapping="no" uniqueIDRef="UID_PARAM_21020d" />
             <CANopenSubObject edseditor_extension_notifyonchange="false" subIndex="000E" name="DIG_DW_REF" objectType="7" dataType="0006" lowLimit="" highLimit="" accessType="rw" actualValue="" denotation="" PDOmapping="no" uniqueIDRef="UID_PARAM_21020e" />
             <CANopenSubObject edseditor_extension_notifyonchange="false" subIndex="000F" name="DIG_UP_REF" objectType="7" dataType="0006" lowLimit="" highLimit="" accessType="rw" actualValue="" denotation="" PDOmapping="no" uniqueIDRef="UID_PARAM_21020f" />
@@ -4365,8 +4365,8 @@ Digital output [3] and [6] are active.</description>
             <CANopenSubObject edseditor_extension_notifyonchange="false" subIndex="0000" name="max sub-index" objectType="7" dataType="0006" lowLimit="" highLimit="" accessType="ro" actualValue="" denotation="" PDOmapping="no" uniqueIDRef="UID_PARAM_210300" />
             <CANopenSubObject edseditor_extension_notifyonchange="false" subIndex="0001" name="Ifull" objectType="7" dataType="0006" lowLimit="0" highLimit="3000" accessType="rw" actualValue="" denotation="" PDOmapping="no" uniqueIDRef="UID_PARAM_210301" />
             <CANopenSubObject edseditor_extension_notifyonchange="false" subIndex="0002" name="Ioffs" objectType="7" dataType="0006" lowLimit="" highLimit="" accessType="rw" actualValue="" denotation="" PDOmapping="no" uniqueIDRef="UID_PARAM_210302" />
-            <CANopenSubObject edseditor_extension_notifyonchange="false" subIndex="0003" name="RampUp" objectType="7" dataType="0006" lowLimit="10" highLimit="60000" accessType="rw" actualValue="" denotation="" PDOmapping="no" uniqueIDRef="UID_PARAM_210303" />
-            <CANopenSubObject edseditor_extension_notifyonchange="false" subIndex="0004" name="RampDw" objectType="7" dataType="0006" lowLimit="10" highLimit="60000" accessType="rw" actualValue="" denotation="" PDOmapping="no" uniqueIDRef="UID_PARAM_210304" />
+            <CANopenSubObject edseditor_extension_notifyonchange="false" subIndex="0003" name="RampUp" objectType="7" dataType="0006" lowLimit="10" highLimit="50000" accessType="rw" actualValue="" denotation="" PDOmapping="no" uniqueIDRef="UID_PARAM_210303" />
+            <CANopenSubObject edseditor_extension_notifyonchange="false" subIndex="0004" name="RampDw" objectType="7" dataType="0006" lowLimit="10" highLimit="50000" accessType="rw" actualValue="" denotation="" PDOmapping="no" uniqueIDRef="UID_PARAM_210304" />
             <CANopenSubObject edseditor_extension_notifyonchange="false" subIndex="0005" name="Dither" objectType="7" dataType="0006" lowLimit="0" highLimit="20" accessType="rw" actualValue="" denotation="" PDOmapping="no" uniqueIDRef="UID_PARAM_210305" />
             <CANopenSubObject edseditor_extension_notifyonchange="false" subIndex="0006" name="ConvADC" objectType="7" dataType="0006" lowLimit="" highLimit="" accessType="rw" actualValue="" denotation="" PDOmapping="no" uniqueIDRef="UID_PARAM_210306" />
             <CANopenSubObject edseditor_extension_notifyonchange="false" subIndex="0007" name="NotLinCoef" objectType="7" dataType="0006" lowLimit="" highLimit="" accessType="rw" actualValue="" denotation="" PDOmapping="no" uniqueIDRef="UID_PARAM_210307" />
@@ -4395,9 +4395,9 @@ Digital output [3] and [6] are active.</description>
             <CANopenSubObject edseditor_extension_notifyonchange="false" subIndex="0000" name="max sub-index" objectType="7" dataType="0006" lowLimit="" highLimit="" accessType="ro" actualValue="" denotation="" PDOmapping="no" uniqueIDRef="UID_PARAM_210500" />
             <CANopenSubObject edseditor_extension_notifyonchange="false" subIndex="0001" name="A_Ref_Max" objectType="7" dataType="0006" lowLimit="" highLimit="" accessType="rw" actualValue="" denotation="" PDOmapping="no" uniqueIDRef="UID_PARAM_210501" />
             <CANopenSubObject edseditor_extension_notifyonchange="false" subIndex="0002" name="V_Supply_M" objectType="7" dataType="0006" lowLimit="12" highLimit="30" accessType="rw" actualValue="" denotation="" PDOmapping="no" uniqueIDRef="UID_PARAM_210502" />
-            <CANopenSubObject edseditor_extension_notifyonchange="false" subIndex="0003" name="Dither_Freq" objectType="7" dataType="0006" lowLimit="50" highLimit="300" accessType="rw" actualValue="" denotation="" PDOmapping="no" uniqueIDRef="UID_PARAM_210503" />
-            <CANopenSubObject edseditor_extension_notifyonchange="false" subIndex="0004" name="Rqst_EV1_map" objectType="7" dataType="0006" lowLimit="0" highLimit="1" accessType="rw" actualValue="" denotation="" PDOmapping="no" uniqueIDRef="UID_PARAM_210504" />
-            <CANopenSubObject edseditor_extension_notifyonchange="false" subIndex="0005" name="Rqst_EV2_map" objectType="7" dataType="0006" lowLimit="0" highLimit="1" accessType="rw" actualValue="" denotation="" PDOmapping="no" uniqueIDRef="UID_PARAM_210505" />
+            <CANopenSubObject edseditor_extension_notifyonchange="false" subIndex="0003" name="Rqst_EV1_map" objectType="7" dataType="0006" lowLimit="0" highLimit="1" accessType="rw" actualValue="" denotation="" PDOmapping="no" uniqueIDRef="UID_PARAM_210503" />
+            <CANopenSubObject edseditor_extension_notifyonchange="false" subIndex="0004" name="Rqst_EV2_map" objectType="7" dataType="0006" lowLimit="0" highLimit="1" accessType="rw" actualValue="" denotation="" PDOmapping="no" uniqueIDRef="UID_PARAM_210504" />
+            <CANopenSubObject edseditor_extension_notifyonchange="false" subIndex="0005" name="Dither_Freq" objectType="7" dataType="0006" lowLimit="50" highLimit="300" accessType="rw" actualValue="" denotation="" PDOmapping="no" uniqueIDRef="UID_PARAM_210505" />
           </CANopenObject>
           <CANopenObject index="2106" name="NodeID" objectType="7" dataType="0005" lowLimit="1" highLimit="127" accessType="rw" actualValue="" denotation="" edseditor_extenstion_storagelocation="EEPROM" edseditor_extension_notifyonchange="false" PDOmapping="no" uniqueIDRef="UID_PARAM_2106" />
           <CANopenObject index="2107" name="SysConfig" objectType="8" lowLimit="" highLimit="" actualValue="" denotation="" edseditor_extenstion_storagelocation="RAM" edseditor_extension_notifyonchange="false" PDOmapping="no" uniqueIDRef="UID_PARAM_2107" subNumber="8">

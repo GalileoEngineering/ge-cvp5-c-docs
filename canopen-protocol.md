@@ -43,11 +43,13 @@ Inviato dal controllore Master alla valvola per impostare la corrente desiderata
 | **2 - 3** | **CH2_Ref (EV2)** | UINT16 (LE) | Riferimento corrente bobina EV2 (se presente) |
 | **4 - 7** | Non Usati | - | Riservati (inviare `0x00`) |
 
-*Nota:* Il valore e in formato Little-Endian scalato rispetto a $I_{max}$.
+*Nota:* Il valore e in formato Little-Endian e **non e in mA**: e scalato tra Offset Current (raw 0) e Max Current (raw massimo, 255 a 8 bit). `raw = (I - Offset) x 255 / (Imax - Offset)`.
+
+> **Attenzione:** con comando 0 la bobina resta alla corrente di offset (default 200 mA). Anche NMT Stop e Pre-Operational mantengono l'ultimo riferimento. Per diseccitare la valvola togliere alimentazione, oppure impostare Offset Current a 0 e inviare comando 0.
 
 ### TPDO1 - Feedback Analogico Correnti & Tensioni (`0x180 + Node-ID`)
 
-Trasmesso periodicamente dalla centralina al Master (periodo predefinito: **100 ms**):
+Trasmesso periodicamente dalla centralina al Master (periodo: **10 ms**):
 
 | Byte | Campo | Tipo | Unita | Descrizione |
 | :---: | :--- | :---: | :---: | :--- |
@@ -64,7 +66,7 @@ Trasmesso su variazione di stato o periodicamente per monitorare le anomalie:
 
 | Byte | Campo | Descrizione Bit |
 | :---: | :--- | :--- |
-| **0** | **ErrorEV1** | **Bit 0:** Cavo aperto (Broken Wire)<br>**Bit 1:** Cortocircuito / Sovracorrente ($I > I_{max}$)<br>**Bit 2:** Sovratensione / Sottotensione linea<br>**Bit 3:** Allarme termico driver |
+| **0** | **ErrorEV1** | **Bit 0:** Corrente richiesta non raggiunta (PWM al massimo, alimentazione insufficiente)<br>**Bit 1:** Circuito aperto<br>**Bit 2:** Cortocircuito / errore di controllo corrente<br>**Bit 3:** Riferimento da altro nodo CAN assente (solo con `0x2102:11` = 2)<br>**Bit 4:** Tensione di alimentazione fuori soglia (11 - 32 V) |
 | **1** | **ErrorEV2** | Stessi flag di allarme applicati al canale EV2 |
 | **2** | **ErrorDigital** | Anomalie uscite ausiliarie |
 | **3 - 7** | Riservati | Non utilizzati |
@@ -79,29 +81,29 @@ Il dizionario oggetti memorizza la configurazione persistente, le curve di tarat
 
 | Indice | Sub-indice | Nome Oggetto | Tipo | Accesso | Valore Default / Descrizione |
 | :---: | :---: | :--- | :---: | :---: | :--- |
-| `0x1000` | 0 | Device Type | U32 | RO | `0x00000000` (Generic I/O device) |
+| `0x1000` | 0 | Device Type | U32 | RO | `0x00000191` (profilo CiA 401) |
 | `0x1001` | 0 | Error Register | U8 | RO | Registro errori standard CiA DS301 |
 | `0x100A` | 0 | Manufacturer Software Version | STR | RO | Versione firmware installata |
 | `0x1010` | 1 | Store All Parameters | U32 | RW | Scrivere stringa `"save"` (`0x65766173`) in Flash |
 | `0x1011` | 1 | Restore Default Parameters | U32 | RW | Scrivere stringa `"load"` (`0x64616F6C`) per reset di fabbrica |
 | `0x1017` | 0 | Producer Heartbeat Time | U16 | RW | Millisecondi (default: `1000` ms) |
-| `0x1018` | 1 | Vendor ID | U32 | RO | Identificativo costruttore Galileo Engineering (`22`) |
+| `0x1018` | 1 | Vendor ID | U32 | RO | Identificativo costruttore (il firmware attuale risponde `1`) |
 | `0x1018` | 2 | Product Code | U32 | RO | Codice prodotto CVP-CAN (`1`) |
-| `0x1018` | 3 | Revision Number | U32 | RO | Numero revisione hardware/firmware |
-| `0x1018` | 4 | Serial Number | U32 | RO | Numero di serie univoco dispositivo |
+| `0x1018` | 3 | Revision Number | U32 | RO | Numero revisione (il firmware attuale risponde `1`) |
+| `0x1018` | 4 | Serial Number | U32 | RO | Il firmware attuale risponde `1` su tutti i pezzi: non usarlo per identificare il dispositivo |
 
 ### Parametri Valvola EV1 (0x2102) & EV2 (0x2103)
 
 | Indice EV1 | Indice EV2 | Sub | Parametro | Default | Limiti | Descrizione |
 | :---: | :---: | :---: | :--- | :---: | :---: | :--- |
-| `0x2102` | `0x2103` | 1 | **Max Current** | 1000 mA | 100 - 2600 mA | Corrente massima erogabile a fondo scala |
-| `0x2102` | `0x2103` | 2 | **Offset Current** | 0 mA | 0 - 500 mA | Corrente minima al primo scatto (gap meccanico) |
-| `0x2102` | `0x2103` | 3 | **Ramp Up** | 1000 mA/s | 10 - 10000 mA/s | Velocita massima salita corrente |
-| `0x2102` | `0x2103` | 4 | **Ramp Down** | 1000 mA/s | 10 - 10000 mA/s | Velocita massima discesa corrente |
-| `0x2102` | `0x2103` | 5 | **Dither Amplitude** | 10 % | 0 - 25 % | Percentuale di oscillazione dither |
-| `0x2102` | `0x2103` | 8 | **Control Mode** | 5 | 0 - 7 | Modalita di controllo anello |
+| `0x2102` | `0x2103` | 1 | **Max Current** | 1000 mA | 0 - 3000 mA | Corrente massima erogabile a fondo scala |
+| `0x2102` | `0x2103` | 2 | **Offset Current** | 200 mA | 0 - 2000 mA | Corrente minima: resta applicata anche con comando 0 |
+| `0x2102` | `0x2103` | 3 | **Ramp Up** | 500 mA/s | 10 - 50000 mA/s | Velocita massima salita corrente |
+| `0x2102` | `0x2103` | 4 | **Ramp Down** | 500 mA/s | 10 - 50000 mA/s | Velocita massima discesa corrente |
+| `0x2102` | `0x2103` | 5 | **Dither Amplitude** | 10 % | 0 - 20 % | Percentuale di oscillazione dither |
+| `0x2102` | `0x2103` | 8 | **Control Mode** | 5 | 1 - 5 | Sorgente del riferimento: 1-4 analogica, 5 CAN |
 | `0x2102` | `0x2103` | 9 | **Zero Offset** | 0 % | 0 - 20 % | Offset calibrazione zero |
-| `0x2102` | `0x2103` | 16 | **Mapping Flag** | 0 | 0 / 1 | 1 = Attiva curva di linearizzazione 10 punti |
+| `0x2102` | `0x2103` | 16 | **Mapping Flag** | 0 | 0 / 1 | 1 = Curva di linearizzazione attiva (101 punti, `0x2108`) |
 
 ### Guadagni Regolatore PID (0x2104)
 
@@ -118,6 +120,8 @@ Il dizionario oggetti memorizza la configurazione persistente, le curve di tarat
 
 ### Configurazione Dither & Rete (0x2105, 0x2106, 0x2107)
 
+- **`0x2105:3` (Richiesta mappatura EV1):** scrivere `1` per avviarla. **Attenzione: porta la bobina da 0 a 100% di PWM.** Il firmware attuale rifiuta valori maggiori di 1 (abort `0x06090031`); quelli precedenti la avviano con qualsiasi valore diverso da zero.
+- **`0x2105:4` (Richiesta mappatura EV2):** solo modelli a due valvole. Sui modelli a una valvola non va mai scritto: il firmware attuale lo rifiuta (abort `0x06010000`), quelli precedenti no.
 - **`0x2105:5` (Dither Frequency):** Frequenza dither in Hertz (range: **50 Hz ... 300 Hz**, default: **124 Hz**).
 - **`0x2106:0` (Node-ID):** Modifica del Node-ID CANopen del dispositivo (range: `1 ... 127`). Per renderlo effettivo salvare con `0x1010:1` ed eseguire un reset NMT `0x81`.
 - **`0x2107:2` (EV Number):** Numero di valvole collegate (1 = mono-valvola EV1, 2 = bi-valvola EV1+EV2).
@@ -136,9 +140,9 @@ CAN ID: 0x000    DLC: 2    Data: 01 0A
 ### 2. Comando Setpoint Corrente EV1 a 500 mA
 Inviare un frame RPDO1 a `0x20A`:
 ```
-CAN ID: 0x20A    DLC: 4    Data: F4 01 00 00
+CAN ID: 0x20A    DLC: 4    Data: 60 00 00 00
 ```
-*(0x01F4 = 500 decimale in Little-Endian sui byte 0-1)*
+*(valori di default: raw = (500 - 200) x 255 / (1000 - 200) = 96 = 0x60; il comando non e in mA)*
 
 ### 3. Salvataggio Configurazione in Memoria Non-Volatile Flash (SDO)
 Scrivere il valore `0x65766173` ("save") all'indice `0x1010` sub `1`:

@@ -31,6 +31,11 @@ L'eseguibile di installazione per sistemi Windows include l'applicazione complet
 
 ## File Dizionario Oggetti CANopen (EDS / XDD / XML)
 
+<div class="callout warning">
+  <div class="callout-title">Sostituire i file scaricati prima del 15/12/2026</div>
+  Nella revisione 1 di EDS e XDD l'oggetto <code>0x2105</code> aveva i sub-indici in ordine errato: scrivere la frequenza di dither sul sub 3 avvia la mappatura EV1, che porta la bobina al 100% di PWM. Reimportare nel master la revisione 2.
+</div>
+
 File necessari per importare il profilo della centralina CVP5 all'interno dei software di configurazione master CANopen (Codesys, TwinCAT, CANoe, Peak PCAN-Explorer, openCONFIGURATOR).
 
 | File | Formato | Descrizione | Download Diretto |

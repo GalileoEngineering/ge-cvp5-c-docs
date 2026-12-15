@@ -1,15 +1,15 @@
 [FileInfo]
 FileName=objdict.eds
 FileVersion=1
-FileRevision=1
+FileRevision=2
 LastEDS=
 EDSVersion=4.0
 Description=
 CreationTime=1:18PM
 CreationDate=05-23-2024
 CreatedBy=Giovanni Gibertoni
-ModificationTime=1:18PM
-ModificationDate=05-23-2024
+ModificationTime=5:00PM
+ModificationDate=12-15-2026
 ModifiedBy=
 
 [DeviceInfo]
@@ -1988,7 +1988,7 @@ ObjectType=0x7
 ;StorageLocation=EEPROM
 DataType=0x0006
 AccessType=rw
-HighLimit=60000
+HighLimit=50000
 LowLimit=10
 DefaultValue=500
 PDOMapping=0
@@ -1999,7 +1999,7 @@ ObjectType=0x7
 ;StorageLocation=EEPROM
 DataType=0x0006
 AccessType=rw
-HighLimit=60000
+HighLimit=50000
 LowLimit=10
 DefaultValue=500
 PDOMapping=0
@@ -2048,8 +2048,8 @@ ObjectType=0x7
 ;StorageLocation=EEPROM
 DataType=0x0006
 AccessType=rw
-HighLimit=0
-LowLimit=20
+HighLimit=20
+LowLimit=0
 DefaultValue=0
 PDOMapping=0
 
@@ -2080,7 +2080,7 @@ ObjectType=0x7
 DataType=0x0006
 AccessType=rw
 HighLimit=127
-LowLimit=1
+LowLimit=0
 DefaultValue=0
 PDOMapping=0
 
@@ -2161,7 +2161,7 @@ ObjectType=0x7
 ;StorageLocation=EEPROM
 DataType=0x0006
 AccessType=rw
-HighLimit=60000
+HighLimit=50000
 LowLimit=10
 DefaultValue=500
 PDOMapping=0
@@ -2172,7 +2172,7 @@ ObjectType=0x7
 ;StorageLocation=EEPROM
 DataType=0x0006
 AccessType=rw
-HighLimit=60000
+HighLimit=50000
 LowLimit=10
 DefaultValue=500
 PDOMapping=0
@@ -2412,17 +2412,6 @@ DefaultValue=24
 PDOMapping=0
 
 [2105sub3]
-ParameterName=Dither_Freq
-ObjectType=0x7
-;StorageLocation=EEPROM
-DataType=0x0006
-AccessType=rw
-HighLimit=300
-LowLimit=50
-DefaultValue=125
-PDOMapping=0
-
-[2105sub4]
 ParameterName=Rqst_EV1_map
 ObjectType=0x7
 ;StorageLocation=EEPROM
@@ -2433,7 +2422,7 @@ LowLimit=0
 DefaultValue=0
 PDOMapping=0
 
-[2105sub5]
+[2105sub4]
 ParameterName=Rqst_EV2_map
 ObjectType=0x7
 ;StorageLocation=EEPROM
@@ -2442,6 +2431,17 @@ AccessType=rw
 HighLimit=1
 LowLimit=0
 DefaultValue=0
+PDOMapping=0
+
+[2105sub5]
+ParameterName=Dither_Freq
+ObjectType=0x7
+;StorageLocation=EEPROM
+DataType=0x0006
+AccessType=rw
+HighLimit=300
+LowLimit=50
+DefaultValue=124
 PDOMapping=0
 
 [2106]

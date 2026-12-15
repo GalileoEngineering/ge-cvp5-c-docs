@@ -29,7 +29,7 @@ La centralina e disponibile con differenti connettori per integrarsi negli stand
 | **Risoluzione corrente** | - | 1.0 | - | mA | Campionamento ADC ad alta precisione |
 | **Frequenza PWM pilota** | 1.0 | 4.0 | 10.0 | kHz | Modulazione ad alta efficienza |
 | **Frequenza di Dither** | 50 | 124 | 300 | Hz | Configurabile via SDO `0x2105:5` |
-| **Ampiezza Dither** | 0 | - | 25 | % | Regolabile per minimizzare l'isteresi meccanica |
+| **Ampiezza Dither** | 0 | 10 | 20 | % | Regolabile per minimizzare l'isteresi meccanica |
 | **Resistenza bobina raccomandata** | 4.5 | 10 - 22 | 35 | $\Omega$ | Idonea per bobine 12V e 24V |
 | **Consumo a riposo (standby)** | - | 35 | 50 | mA | A 24 Vdc senza eccitazione valvola |
 | **Temperatura operativa** | -20 | +25 | +70 | °C | Grado industriale/mobile |

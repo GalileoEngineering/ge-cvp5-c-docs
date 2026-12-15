@@ -680,7 +680,7 @@
         <p>Key bus characteristics:</p>
         <ul>
           <li><strong>Frame Format:</strong> 11-bit standard CAN identifiers (CAN 2.0A).</li>
-          <li><strong>Default Bitrate:</strong> 250 kbit/s (configurable via SDO or LSS to 125, 250, 500, or 1000 kbit/s).</li>
+          <li><strong>Default Bitrate:</strong> 250 kbit/s (fixed in the current firmware).</li>
           <li><strong>Default Node-ID:</strong> 10 (decimal), 0x0A (hexadecimal). Range: 1 to 127.</li>
           <li><strong>NMT State Machine:</strong> Boot-up, Pre-Operational, Operational, and Stopped states supported.</li>
           <li><strong>Heartbeat Producer:</strong> Transmitted on <code>0x700 + Node-ID</code> (0x70A default) every 1000 ms.</li>
@@ -707,13 +707,13 @@
               <td><strong>Stop Remote Node</strong></td>
               <td><code>0x02</code></td>
               <td>Target Node-ID or <code>0x00</code> (all)</td>
-              <td>Enters Stopped state. Valve output de-energized.</td>
+              <td>Enters Stopped state. PDO and SDO communication stops. <strong>The valve output is not de-energized</strong>: the last reference is held.</td>
             </tr>
             <tr>
               <td><strong>Enter Pre-Operational</strong></td>
               <td><code>0x80</code></td>
               <td>Target Node-ID or <code>0x00</code> (all)</td>
-              <td>Stops PDOs; SDO communication remains active for commissioning.</td>
+              <td>Stops PDOs; SDO communication remains active for commissioning. The last current reference is held.</td>
             </tr>
             <tr>
               <td><strong>Reset Node</strong></td>
@@ -725,7 +725,7 @@
               <td><strong>Reset Communication</strong></td>
               <td><code>0x82</code></td>
               <td>Target Node-ID or <code>0x00</code> (all)</td>
-              <td>Re-initializes CAN transceiver and CANopen protocol stack.</td>
+              <td>Restarts the whole controller, as Reset Node does.</td>
             </tr>
           </tbody>
         </table>
@@ -825,6 +825,11 @@
           </tbody>
         </table>
 
+        <div class="callout warning">
+          <div class="callout-title">A zero command does not switch the coil off</div>
+          <p>With <code>raw = 0</code> the controller regulates the <strong>Offset Current</strong> (object <code>0x2102:02</code>, default <strong>200 mA</strong>). To obtain 0 mA at zero command, set the Offset Current to 0. NMT Stop and Pre-Operational do not de-energize the output either: the last received reference is held. To guarantee a de-energized coil, remove the power supply.</p>
+        </div>
+
         <h3>TPDO1 - Real-Time Analog Telemetry</h3>
         <table class="data-table">
           <thead>
@@ -844,7 +849,7 @@
             </tr>
             <tr>
               <td><strong>Transmission Period</strong></td>
-              <td>100 ms (event-driven / cyclic)</td>
+              <td>10 ms (cyclic)</td>
             </tr>
             <tr>
               <td><strong>Mapped Objects</strong></td>
@@ -934,8 +939,8 @@
           <tbody>
             <tr>
               <td><code>Bit 0</code></td>
-              <td><strong>Maximum Current Exceeded</strong></td>
-              <td>Measured current exceeded the configured threshold in object <code>0x2102:01</code>.</td>
+              <td><strong>Requested Current Not Reached (I_MAX)</strong></td>
+              <td>The output is at full duty cycle but the current stays below the reference: supply voltage too low for the coil resistance. Signalling only, the output stays active. It is raised about 0.5 s after saturation.</td>
             </tr>
             <tr>
               <td><code>Bit 1</code></td>
@@ -950,12 +955,12 @@
             <tr>
               <td><code>Bit 3</code></td>
               <td><strong>CAN Bus Error</strong></td>
-              <td>CAN communication warning or frame errors detected.</td>
+              <td>Only when the reference comes from another CAN node (<code>0x2102:0B</code> = 2): no reference received for more than 200 ms.</td>
             </tr>
             <tr>
               <td><code>Bit 4</code></td>
               <td><strong>Supply Voltage Error</strong></td>
-              <td>Supply voltage outside 12 - 30 Vdc operating range.</td>
+              <td>Supply voltage outside the 11 - 32 Vdc alarm thresholds (rated supply: 12 - 30 Vdc).</td>
             </tr>
           </tbody>
         </table>
@@ -985,7 +990,7 @@
               <td>Device Type</td>
               <td>UNSIGNED32</td>
               <td>ro</td>
-              <td>CiA 408 profile specification.</td>
+              <td><code>0x00000191</code> (CiA 401 device profile).</td>
             </tr>
             <tr>
               <td><code>0x1001</code></td>
@@ -1025,7 +1030,7 @@
               <td>Vendor ID</td>
               <td>UNSIGNED32</td>
               <td>ro</td>
-              <td>Galileo Engineering vendor identifier.</td>
+              <td>Vendor identifier. Current firmware reports <code>1</code>.</td>
             </tr>
             <tr>
               <td><code>0x1018</code></td>
@@ -1033,7 +1038,7 @@
               <td>Product Code</td>
               <td>UNSIGNED32</td>
               <td>ro</td>
-              <td>CVP5-C product hardware code.</td>
+              <td>Product code. Current firmware reports <code>1</code>.</td>
             </tr>
             <tr>
               <td><code>0x1018</code></td>
@@ -1041,7 +1046,7 @@
               <td>Revision Number</td>
               <td>UNSIGNED32</td>
               <td>ro</td>
-              <td>Firmware major/minor revision.</td>
+              <td>Revision number. Current firmware reports <code>1</code>; read the firmware version from <code>0x2107:06</code> (major) and <code>0x2107:07</code> (minor).</td>
             </tr>
             <tr>
               <td><code>0x1018</code></td>
@@ -1049,12 +1054,17 @@
               <td>Serial Number</td>
               <td>UNSIGNED32</td>
               <td>ro</td>
-              <td>Unique 32-bit hardware production serial number.</td>
+              <td>Current firmware reports <code>1</code> on every unit: do not use it to identify a device.</td>
             </tr>
           </tbody>
         </table>
 
-        <h3>Manufacturer-Specific Configuration Objects (0x2000 - 0x2110)</h3>
+        <div class="callout warning">
+          <div class="callout-title">Replace EDS / XDD files downloaded before 15 December 2026</div>
+          <p>Revision 1 of the EDS and XDD files listed object <code>0x2105</code> in the wrong order (Dither Frequency on sub-index 3). Writing the dither frequency to sub-index 3 starts the EV1 mapping cycle, which drives the coil up to <strong>100% PWM</strong>. Download revision 2 and re-import it in your master configuration.</p>
+        </div>
+
+        <h3>Manufacturer-Specific Configuration Objects (0x2102 - 0x2108)</h3>
         <table class="data-table">
           <thead>
             <tr>
@@ -1067,14 +1077,6 @@
             </tr>
           </thead>
           <tbody>
-            <tr>
-              <td><code>0x2000</code></td>
-              <td>0</td>
-              <td>CANopen Node-ID</td>
-              <td>UNSIGNED8</td>
-              <td>rw</td>
-              <td>Configures the CANopen Node-ID (1 to 127). Default: <code>10</code>.</td>
-            </tr>
             <tr>
               <td><code>0x2102</code></td>
               <td>1</td>
@@ -1129,7 +1131,7 @@
               <td>Control Mode</td>
               <td>UNSIGNED16</td>
               <td>rw</td>
-              <td>Regulation operating mode. Default: <code>1</code>.</td>
+              <td>Reference source: 1 - 4 = analog input, 5 = CAN. Default: <code>5</code>.</td>
             </tr>
             <tr>
               <td><code>0x2102</code></td>
@@ -1140,12 +1142,44 @@
               <td>Resolution bits for RPDO1 command (8 to 16 bits). Default: <code>8</code>.</td>
             </tr>
             <tr>
+              <td><code>0x2102</code></td>
+              <td>16</td>
+              <td>EV1 Mapping Flag</td>
+              <td>UNSIGNED16</td>
+              <td>rw</td>
+              <td>1 = linearization curve active, 0 = not mapped. Default: <code>0</code>.</td>
+            </tr>
+            <tr>
+              <td><code>0x2105</code></td>
+              <td>3</td>
+              <td>Request EV1 Mapping</td>
+              <td>UNSIGNED16</td>
+              <td>rw</td>
+              <td>Write <code>1</code> to start the EV1 mapping cycle. <strong>Warning: the coil is driven from 0 to 100% PWM.</strong> Current firmware rejects values above 1 (abort <code>0x06090031</code>); earlier firmware starts the cycle with any non-zero value.</td>
+            </tr>
+            <tr>
+              <td><code>0x2105</code></td>
+              <td>4</td>
+              <td>Request EV2 Mapping</td>
+              <td>UNSIGNED16</td>
+              <td>rw</td>
+              <td>Dual-valve models only. Never write it on single-valve units: current firmware rejects it (abort <code>0x06010000</code>), earlier firmware does not.</td>
+            </tr>
+            <tr>
               <td><code>0x2105</code></td>
               <td>5</td>
               <td>Dither Frequency</td>
               <td>UNSIGNED16</td>
               <td>rw</td>
-              <td>Configurable dither frequency in Hz (<strong>50 to 300 Hz</strong>). Default: <code>125 Hz</code>.</td>
+              <td>Configurable dither frequency in Hz (<strong>50 to 300 Hz</strong>). Default: <code>124 Hz</code>.</td>
+            </tr>
+            <tr>
+              <td><code>0x2106</code></td>
+              <td>0</td>
+              <td>CANopen Node-ID</td>
+              <td>UNSIGNED8</td>
+              <td>rw</td>
+              <td>Configures the CANopen Node-ID (1 to 127). Default: <code>10</code>. Active after a reset.</td>
             </tr>
             <tr>
               <td><code>0x2108</code></td>
@@ -1175,28 +1209,33 @@
           <tbody>
             <tr>
               <td><strong>Green Steady</strong></td>
-              <td>Normal Operational Mode</td>
-              <td>Controller healthy, CAN communication established, current regulation active.</td>
+              <td>Normal operation</td>
+              <td>Current regulation active.</td>
             </tr>
             <tr>
-              <td><strong>Green Blinking</strong></td>
-              <td>Pre-Operational Mode</td>
-              <td>Node waiting for NMT Start command from CANopen master.</td>
+              <td><strong>Green, short blue flash every second</strong></td>
+              <td>Minimum current</td>
+              <td>Measured current at or near the Offset Current.</td>
+            </tr>
+            <tr>
+              <td><strong>Green, short red flash every second</strong></td>
+              <td>Requested current not reached</td>
+              <td>TPDO2 bit 0: check supply voltage and coil resistance.</td>
+            </tr>
+            <tr>
+              <td><strong>Red Steady, short green flash every second</strong></td>
+              <td>Open circuit</td>
+              <td>TPDO2 bit 1: check valve coil and wiring.</td>
+            </tr>
+            <tr>
+              <td><strong>Red Steady, short blue flash every second</strong></td>
+              <td>Short circuit</td>
+              <td>TPDO2 bit 2: check valve coil and wiring.</td>
             </tr>
             <tr>
               <td><strong>Red Steady</strong></td>
-              <td>Critical Hardware Fault</td>
-              <td>Solenoid short-circuit detected (5 ms cutoff) or overvoltage on supply rails.</td>
-            </tr>
-            <tr>
-              <td><strong>Red Blinking</strong></td>
-              <td>Open Circuit Fault</td>
-              <td>Valve coil wiring interrupted or solenoid unplugged.</td>
-            </tr>
-            <tr>
-              <td><strong>Blue / Yellow</strong></td>
-              <td>CAN Bus Error / Warning</td>
-              <td>CAN bus frame errors, incorrect bitrate, or missing termination resistors.</td>
+              <td>Supply voltage out of range</td>
+              <td>TPDO2 bit 4: check the power supply.</td>
             </tr>
           </tbody>
         </table>
@@ -1211,8 +1250,8 @@
         <p>Where 01 = Start command, 0A = Target Node-ID 10.</p>
 
         <h4>Command EV1 to 500 mA (RPDO1)</h4>
-        <pre><code>CAN-ID: 0x20A   DLC: 4   DATA: F4 01 00 00</code></pre>
-        <p>0x01F4 represents 500 mA in unsigned 16-bit little-endian format.</p>
+        <pre><code>CAN-ID: 0x20A   DLC: 4   DATA: 60 00 00 00</code></pre>
+        <p>The command is a scaled value, <strong>not milliamps</strong>. With the default settings (Max Current 1000 mA, Offset Current 200 mA, 8 bits): raw = (500 - 200) x 255 / (1000 - 200) = 96 = 0x60. Any raw value above 255 in 8-bit mode commands the maximum current.</p>
 
         <h4>Read EV1 Maximum Current via SDO (0x2102:01)</h4>
         <pre><code>TX: CAN-ID: 0x60A   DLC: 8   DATA: 40 02 21 01 00 00 00 00

@@ -65,6 +65,15 @@ Cronologia dettagliata dell'evoluzione del software **PyCanGui** e degli aggiorn
 
 ---
 
+## Documentazione CANopen
+
+### Revisione 15 Dicembre 2026
+- **EDS / XDD revisione 2:** corretto l'ordine dei sub-indici di `0x2105` (3 = mappatura EV1, 4 = mappatura EV2, 5 = frequenza dither). **Sostituire i file scaricati in precedenza.**
+- Corretti esempio di comando RPDO1 a 500 mA, periodo di TPDO1 (10 ms), significato dei bit di TPDO2, stati del LED, valori di default e oggetto del Node-ID (`0x2106`).
+- Chiarito che con comando 0 resta applicata la corrente di offset.
+
+---
+
 ## Aggiornamenti Dispositivo CVP5
 
 ### Revisione 2026

@@ -601,10 +601,10 @@ The value are UINT16 and saved to Object dictionary EEPROM. Can be accessed read
       <CANopenSubObject subIndex="02" name="Ioffs" objectType="VAR" dataType="0x06" accessType="rw" PDOmapping="no" defaultValue="200" highValue="2000" lowValue="0" TPDOdetectCOS="false">
         <description>This is the valve OFFSET CURRENT setting, expressed in mA.</description>
       </CANopenSubObject>
-      <CANopenSubObject subIndex="03" name="RampUp" objectType="VAR" dataType="0x06" accessType="rw" PDOmapping="no" defaultValue="500" highValue="60000" lowValue="10" TPDOdetectCOS="false">
+      <CANopenSubObject subIndex="03" name="RampUp" objectType="VAR" dataType="0x06" accessType="rw" PDOmapping="no" defaultValue="500" highValue="50000" lowValue="10" TPDOdetectCOS="false">
         <description>Current Linear Ramp steepness (rising), expressed in mA/s.</description>
       </CANopenSubObject>
-      <CANopenSubObject subIndex="04" name="RampDw" objectType="VAR" dataType="0x06" accessType="rw" PDOmapping="no" defaultValue="500" highValue="60000" lowValue="10" TPDOdetectCOS="false">
+      <CANopenSubObject subIndex="04" name="RampDw" objectType="VAR" dataType="0x06" accessType="rw" PDOmapping="no" defaultValue="500" highValue="50000" lowValue="10" TPDOdetectCOS="false">
         <description>Current Linear Ramp steepness (falling), expressed in mA/s.</description>
       </CANopenSubObject>
       <CANopenSubObject subIndex="05" name="Dither" objectType="VAR" dataType="0x06" accessType="rw" PDOmapping="no" defaultValue="10" highValue="20" lowValue="0" TPDOdetectCOS="false">
@@ -625,7 +625,7 @@ The value are UINT16 and saved to Object dictionary EEPROM. Can be accessed read
 - MODE_AN_5_10V: // ANALOG - MODE 4 - 5V TO 10 V
 - MODE_DGT:      // DIGITAL- MODE 5 - CAN CONTROLLED</description>
       </CANopenSubObject>
-      <CANopenSubObject subIndex="09" name="ZeroOffs" objectType="VAR" dataType="0x06" accessType="rw" PDOmapping="no" defaultValue="0" highValue="0" lowValue="20" TPDOdetectCOS="false">
+      <CANopenSubObject subIndex="09" name="ZeroOffs" objectType="VAR" dataType="0x06" accessType="rw" PDOmapping="no" defaultValue="0" highValue="20" lowValue="0" TPDOdetectCOS="false">
         <description>Zero Offset setting used to bypass offset current by setting valve current to zero until setpoint is reached. Setpoint value is expressed in % of the input scale. E.G. with 16 bit digital input, zero current is set until % of the 26bit input value is reached.
 
 </description>
@@ -645,7 +645,7 @@ RXPDO Mapping over Slot 0x1400.
 With EXTERNAL, the device can be controller by any other CANopen device available on the network.
 - EXTERNAL DEV --&gt; 2</description>
       </CANopenSubObject>
-      <CANopenSubObject subIndex="0c" name="CAN_ID_TARGET_DEV" objectType="VAR" dataType="0x06" accessType="rw" PDOmapping="no" defaultValue="0" highValue="127" lowValue="1" TPDOdetectCOS="false">
+      <CANopenSubObject subIndex="0c" name="CAN_ID_TARGET_DEV" objectType="VAR" dataType="0x06" accessType="rw" PDOmapping="no" defaultValue="0" highValue="127" lowValue="0" TPDOdetectCOS="false">
         <description>CAN OPEN ID to listend when DIGITAL MODE is on. CAN ID can go from 1 to 127.</description>
       </CANopenSubObject>
       <CANopenSubObject subIndex="0d" name="CAN_TARGET_FIELD" objectType="VAR" dataType="0x06" accessType="rw" PDOmapping="no" defaultValue="0" highValue="" lowValue="" TPDOdetectCOS="false">
@@ -674,10 +674,10 @@ The value are UINT16 and saved to Object dictionary EEPROM. Can be accessed read
       <CANopenSubObject subIndex="02" name="Ioffs" objectType="VAR" dataType="0x06" accessType="rw" PDOmapping="no" defaultValue="200" highValue="" lowValue="" TPDOdetectCOS="false">
         <description>See documentation for EV1.</description>
       </CANopenSubObject>
-      <CANopenSubObject subIndex="03" name="RampUp" objectType="VAR" dataType="0x06" accessType="rw" PDOmapping="no" defaultValue="500" highValue="60000" lowValue="10" TPDOdetectCOS="false">
+      <CANopenSubObject subIndex="03" name="RampUp" objectType="VAR" dataType="0x06" accessType="rw" PDOmapping="no" defaultValue="500" highValue="50000" lowValue="10" TPDOdetectCOS="false">
         <description>See documentation for EV1.</description>
       </CANopenSubObject>
-      <CANopenSubObject subIndex="04" name="RampDw" objectType="VAR" dataType="0x06" accessType="rw" PDOmapping="no" defaultValue="500" highValue="60000" lowValue="10" TPDOdetectCOS="false">
+      <CANopenSubObject subIndex="04" name="RampDw" objectType="VAR" dataType="0x06" accessType="rw" PDOmapping="no" defaultValue="500" highValue="50000" lowValue="10" TPDOdetectCOS="false">
         <description>See documentation for EV1.</description>
       </CANopenSubObject>
       <CANopenSubObject subIndex="05" name="Dither" objectType="VAR" dataType="0x06" accessType="rw" PDOmapping="no" defaultValue="10" highValue="20" lowValue="0" TPDOdetectCOS="false">
@@ -1633,7 +1633,7 @@ Digital output [3] and [6] are active.</description>
     </CANopenObject>
   </CANopenObjectList>
   <other>
-    <file fileName="objdict.xml" fileCreator="Giovanni Gibertoni" fileCreationDate="05-23-2024" fileCreationTime="4:30" fileModifedBy="" fileMotifcationDate="05-23-2024" fileModificationTime="4:30" fileVersion="1" fileRevision="1" exportFolder="C:\ncs\projects\GE_VALVE_CAN\objdict" EdsFile="\\PCLAB0\Users\Public\objdict.eds" />
+    <file fileName="objdict.xml" fileCreator="Giovanni Gibertoni" fileCreationDate="05-23-2024" fileCreationTime="4:30" fileModifedBy="" fileMotifcationDate="12-15-2026" fileModificationTime="4:30" fileVersion="1" fileRevision="2" exportFolder="C:\ncs\projects\GE_VALVE_CAN\objdict" EdsFile="\\PCLAB0\Users\Public\objdict.eds" />
     <DeviceIdentity>
       <vendorName>Galileo Engineering</vendorName>
       <vendorNumber>22</vendorNumber>
