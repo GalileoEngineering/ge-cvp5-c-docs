@@ -258,7 +258,7 @@
             <tr>
               <td><code>0x04</code></td>
               <td><strong>Stopped</strong></td>
-              <td>Device halted; valve current output is 0 mA.</td>
+              <td>PDO and SDO communication stopped. <strong>The valve output is not de-energized</strong>: the last current reference is held.</td>
             </tr>
             <tr>
               <td><code>0x05</code></td>
@@ -268,7 +268,7 @@
             <tr>
               <td><code>0x7F</code></td>
               <td><strong>Pre-Operational</strong></td>
-              <td>Configuration state; SDO active, PDO processing suspended.</td>
+              <td>Configuration state; SDO active, PDO processing suspended. The last current reference is held.</td>
             </tr>
           </tbody>
         </table>
