@@ -19,8 +19,8 @@ L'eseguibile di installazione per sistemi Windows include l'applicazione complet
 
 | Risorsa | Versione | Dimensione | Piattaforma | Link Download |
 | :--- | :---: | :---: | :---: | :--- |
-| **PyCanGui Setup Installer** | `v1.1.0` | ~179 MB | Windows 10/11 (64-bit) | [Scarica da GitHub Releases](https://github.com/gbrgnn/GE_PyCAN_GUI/releases/latest ':target=_blank') |
-| **PyCanGui Setup Installer (Precedente)** | `v1.0.0` | ~175 MB | Windows 10/11 (64-bit) | [Scarica v1.0.0 (Archivio)](https://github.com/gbrgnn/GE_PyCAN_GUI/releases/tag/v1.0.0 ':target=_blank') |
+| **PyCanGui Setup Installer** | `v1.1.0` | ~179 MB | Windows 10/11 (64-bit) | [Scarica da GitHub Releases](https://github.com/GalileoEngineering/GE_PyCAN_GUI/releases/latest ':target=_blank') |
+| **PyCanGui Setup Installer (Precedente)** | `v1.0.0` | ~175 MB | Windows 10/11 (64-bit) | [Scarica v1.0.0 (Archivio)](https://github.com/GalileoEngineering/GE_PyCAN_GUI/releases/tag/v1.0.0 ':target=_blank') |
 
 <div class="callout warning">
   <div class="callout-title">Nota per il Download dell'Eseguibile</div>

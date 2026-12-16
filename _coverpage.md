@@ -16,4 +16,4 @@
   <a class="secondary" href="#/changelog">Note di Rilascio</a>
 </div>
 
-[Repository GitHub PyCanGui](https://github.com/gbrgnn/GE_PyCAN_GUI)
+[Repository GitHub PyCanGui](https://github.com/GalileoEngineering/GE_PyCAN_GUI)

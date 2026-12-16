@@ -12,7 +12,7 @@ In questa pagina sono descritti i riferimenti di progetto e le opzioni per la ge
 
 | Componente | Riferimento | Descrizione |
 | :--- | :--- | :--- |
-| **PyCanGui Desktop App** | [`https://github.com/gbrgnn/GE_PyCAN_GUI`](https://github.com/gbrgnn/GE_PyCAN_GUI) | Repository applicazione desktop PySide6 con releases e installer |
+| **PyCanGui Desktop App** | [`https://github.com/GalileoEngineering/GE_PyCAN_GUI`](https://github.com/GalileoEngineering/GE_PyCAN_GUI) | Repository applicazione desktop PySide6 con releases e installer |
 | **Portale Documentazione (Questo)** | `ge-cvp5-c-docs` | Sito statico Docsify per GitHub Pages con manuali, specifiche e download |
 
 ---
@@ -20,21 +20,18 @@ In questa pagina sono descritti i riferimenti di progetto e le opzioni per la ge
 ## Opzioni per Modificare l'Indirizzo Web (URL)
 
 L'indirizzo predefinito attuale assegnato da GitHub e:
-`https://gbrgnn.github.io/ge-cvp5-c-docs/`
+`https://galileoengineering.github.io/ge-cvp5-c-docs/`
 
 E possibile modificare l'URL in tre modi diversi:
 
 ### 1. Ridenominazione del Repository
-Se si desidera un percorso differente sotto il proprio profilo (ad esempio `https://gbrgnn.github.io/cvp5-docs/` oppure `https://gbrgnn.github.io/cvp5/`):
+Se si desidera un percorso differente sotto l'organizzazione (ad esempio `https://galileoengineering.github.io/cvp5-docs/` oppure `https://galileoengineering.github.io/cvp5/`):
 - Andare su GitHub nel repository &rarr; **Settings** &rarr; **General**.
 - Modificare il nome del repository nel campo **Repository name** e premere **Rename**.
 - L'URL di GitHub Pages si aggiornera automaticamente.
 
-### 2. Trasferimento all'Organizzazione Aziendale
-Se si desidera che il sito risieda sotto l'account aziendale **GalileoEng1**:
-- Andare su GitHub in **Settings** &rarr; in fondo alla pagina cliccare su **Transfer ownership**.
-- Indicare come nuovo proprietario `GalileoEng1`.
-- L'indirizzo diventera: `https://GalileoEng1.github.io/ge-cvp5-c-docs/`.
+### 2. Organizzazione Aziendale
+Il sito e i repository risiedono gia nell'organizzazione GitHub **GalileoEngineering** (trasferimento del 16/12/2026). Il vecchio indirizzo `https://gbrgnn.github.io/ge-cvp5-c-docs/` non e piu attivo.
 
 ### 3. Utilizzo di un Dominio Aziendale Personalizzato (Custom Domain)
 Se Galileo Engineering dispone di un dominio web (ad esempio `galileoengineering.com` o `.it`), e possibile pubblicare il sito sotto un terzo livello aziendale, ad esempio:

@@ -9,4 +9,4 @@
   - [Datasheet PDF](downloads.md#datasheet-ufficiali-hardware)
 
 - **GitHub**
-  - [GE_PyCAN_GUI](https://github.com/gbrgnn/GE_PyCAN_GUI)
+  - [GE_PyCAN_GUI](https://github.com/GalileoEngineering/GE_PyCAN_GUI)
