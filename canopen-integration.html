@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CANopen Integration - Galileo Engineering CVP5-C</title>
+  <meta name="description" content="How to command and supervise the CVP5-C from a CANopen master: start-up, PDO, SDO, current scaling, Node-ID and sample code.">
+  <link rel="icon" href="assets/images/app_icon_v2.ico" type="image/x-icon">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+
+  <header class="top-navbar">
+    <div class="brand-group">
+      <a href="index.html">
+        <img src="assets/images/galileo_logo.png" alt="Galileo Engineering" class="brand-logo">
+        <div class="brand-divider"></div>
+        <div>
+          <div class="brand-title">Galileo Engineering</div>
+          <div class="brand-subtitle">CVP5-C CANopen Technical Documentation</div>
+        </div>
+      </a>
+    </div>
+    <nav class="top-nav" aria-label="Site pages">
+      <a href="index.html">Overview</a>
+      <a href="wiring.html">Wiring</a>
+      <a href="software.html">Software</a>
+      <a href="canopen-integration.html" class="active" aria-current="page">CANopen</a>
+      <a href="object-dictionary.html">Object Dictionary</a>
+      <a href="diagnostics.html">Diagnostics</a>
+      <a href="downloads.html">Downloads</a>
+    </nav>
+    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      <span>Menu</span>
+    </button>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <div class="docs-container">
+
+    <aside class="sidebar" id="docSidebar">
+      <div class="sidebar-mobile-header">
+        <span class="sidebar-mobile-title">Documentation Menu</span>
+        <button class="sidebar-close-btn" id="sidebarCloseBtn" aria-label="Close menu">&times;</button>
+      </div>
+
+      <div class="sidebar-pages">
+        <div class="sidebar-section-title">Pages</div>
+        <ul class="sidebar-menu">
+          <li><a href="index.html">Overview</a></li>
+          <li><a href="wiring.html">Wiring</a></li>
+          <li><a href="software.html">Software</a></li>
+          <li><a href="canopen-integration.html" class="active">CANopen</a></li>
+          <li><a href="object-dictionary.html">Object Dictionary</a></li>
+          <li><a href="diagnostics.html">Diagnostics</a></li>
+          <li><a href="downloads.html">Downloads</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-section-title">On this page</div>
+      <ul class="sidebar-menu sidebar-toc">
+        <li><a href="#dist-scope">Scope & System Roles</a></li>
+        <li><a href="#dist-quickstart">Master Quick Start</a></li>
+        <li><a href="#canopen-overview">Network, NMT & Heartbeat</a></li>
+        <li><a href="#dist-telegrams">Telegram Summary & Timing</a></li>
+        <li><a href="#pdo-interface">Process Data Objects (PDO)</a></li>
+        <li><a href="#dist-scaling">Current Reference Scaling</a></li>
+        <li><a href="#dist-sdo">SDO Commissioning & Storage</a></li>
+        <li><a href="#dist-nodeid-lss">Node-ID Setup via SDO & LSS</a></li>
+        <li><a href="#telegram-examples">Telegram Examples</a></li>
+        <li><a href="#dist-code">Sample Code (Python & C)</a></li>
+      </ul>
+    </aside>
+
+    <main class="content">
+
+      <div class="doc-hero">
+        <h1>CANopen Integration</h1>
+        <p class="lead">Distributor-facing guide for developing a custom CANopen master PLC driver, industrial PC application, or embedded controller to command and supervise the CVP5-C proportional valve driver without relying on PC evaluation software.</p>
+
+        <div class="specs-strip">
+          <div class="spec-pill">
+            <div class="spec-pill-label">Standard</div>
+            <div class="spec-pill-val">CiA 301 / CiA 408</div>
+          </div>
+          <div class="spec-pill">
+            <div class="spec-pill-label">Default Node-ID</div>
+            <div class="spec-pill-val">10 (0x0A)</div>
+          </div>
+          <div class="spec-pill">
+            <div class="spec-pill-label">Default Bitrate</div>
+            <div class="spec-pill-val">250 kbit/s</div>
+          </div>
+          <div class="spec-pill">
+            <div class="spec-pill-label">CAN Identifiers</div>
+            <div class="spec-pill-val">11-bit standard</div>
+          </div>
+          <div class="spec-pill">
+            <div class="spec-pill-label">Hardware Target</div>
+            <div class="spec-pill-val">CVP5-C (EV1)</div>
+          </div>
+        </div>
+      </div>
+
+      <section id="dist-scope" class="doc-section">
+        <h2>Scope & System Roles</h2>
+        
+        <div class="callout">
+          <div class="callout-title">Integration Scope & Architecture</div>
+          This manual describes the direct communication interface between a <strong>CANopen master controller</strong> (e.g. machine PLC, Codesys runtime, automotive ECU, or microcontroller) and the <strong>CVP5-C slave driver</strong>. The master handles setpoint generation and supervisory safety directly over the CAN bus.
+        </div>
+
+        <p>The device behaves strictly as a <strong>CANopen slave</strong>. A master controller commands solenoid current by cyclic <strong>RPDO</strong>, acquires continuous coil telemetry and fault status by cyclic <strong>TPDO</strong>, and uses <strong>SDO</strong> for commissioning and parameter configuration.</p>
+
+        <h3>Delivered Hardware Configuration</h3>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="width: 25%;">Feature</th>
+              <th>Current Delivered Configuration</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Active Valve Channels</strong></td>
+              <td><strong>1 active output: EV1</strong>. Solenoid channel EV2 is inactive in this single-valve configuration.</td>
+            </tr>
+            <tr>
+              <td><strong>Digital I/O</strong></td>
+              <td>Digital inputs and outputs are not installed in this version (reserved for the dual-output model in development).</td>
+            </tr>
+            <tr>
+              <td><strong>External Analog Input</strong></td>
+              <td>Not used. TPDO1 reports <code>Vread_EXT = -123 mV</code> (0xFF85) to signal input not available.</td>
+            </tr>
+            <tr>
+              <td><strong>Default Communication</strong></td>
+              <td>Node-ID: <code>10</code> decimal (<code>0x0A</code> hex), Bitrate: <code>250 kbit/s</code>, 11-bit standard CAN identifier.</td>
+            </tr>
+            <tr>
+              <td><strong>Active Process Objects</strong></td>
+              <td><strong>1 RPDO</strong> (RPDO1) and <strong>2 TPDOs</strong> (TPDO1 and TPDO2).</td>
+            </tr>
+            <tr>
+              <td><strong>SDO Service</strong></td>
+              <td>Standard expedited SDO server: Request on <code>0x600 + Node-ID</code>, Response on <code>0x580 + Node-ID</code>.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="callout warning">
+          <div class="callout-title">Operational Distinction: PDO vs SDO</div>
+          Normal machine motion control must use <strong>RPDO1</strong> for dynamic setpoint transmission. Do not use SDO writes for real-time setpoints; SDO transactions are non-deterministic and write directly to working RAM/flash structures.
+        </div>
+      </section>
+
+      <section id="dist-quickstart" class="doc-section">
+        <h2>Master Quick Start</h2>
+        <p>Follow this verified integration sequence to establish closed-loop communication from any CANopen master:</p>
+
+        <ol>
+          <li><strong>Bus Physical Verification:</strong> Connect CAN_H, CAN_L, and GND. Ensure the CAN bus is terminated with a 120 ohm resistor at both ends of the physical trunk.</li>
+          <li><strong>Boot-up Detection:</strong> Apply 12 - 30 Vdc. The controller boots up and emits a single boot-up message on CAN-ID <code>0x70A</code> with payload <code>00</code>.</li>
+          <li><strong>Transition to Operational:</strong> The master issues an NMT Start frame:
+            <pre><code>CAN-ID: 0x000   DLC: 2   DATA: 01 0A</code></pre>
+            The CVP5-C enters Operational mode. Heartbeats on <code>0x70A</code> transition to payload byte <code>05</code>.
+          </li>
+          <li><strong>Cyclic Setpoint Transmission:</strong> The master starts transmitting current references via <strong>RPDO1</strong> (CAN-ID <code>0x20A</code>). Recommended master cycle time: <strong>10 ms to 50 ms</strong>:
+            <pre><code>CAN-ID: 0x20A   DLC: 4   DATA: [raw_lo raw_hi 00 00]</code></pre>
+          </li>
+          <li><strong>Continuous Telemetry Acquisition:</strong> Master parses <strong>TPDO1</strong> received every 10 ms from CAN-ID <code>0x18A</code> for measured solenoid current and supply voltage:
+            <pre><code>CAN-ID: 0x18A   DLC: 8   DATA: [I_hi I_lo 00 00 FF 85 Vs_hi Vs_lo]</code></pre>
+          </li>
+          <li><strong>Continuous Fault Supervision:</strong> Master parses <strong>TPDO2</strong> received every 100 ms from CAN-ID <code>0x28A</code> to detect open circuit, short circuit, or voltage faults:
+            <pre><code>CAN-ID: 0x28A   DLC: 3   DATA: [ErrEV1 00 00]</code></pre>
+          </li>
+        </ol>
+      </section>
+
+      <section id="canopen-overview" class="doc-section">
+        <h2>Network, NMT & Heartbeat</h2>
+        <p>The CVP5-C integrates a certified <strong>CANopen slave communication stack</strong> based on <strong>Zephyr RTOS</strong>. It complies with CiA 301 (Application Layer and Communication Profile) and implements proportional hydraulic valve device profile definitions (CiA 408).</p>
+
+        <p>Key bus characteristics:</p>
+        <ul>
+          <li><strong>Frame Format:</strong> 11-bit standard CAN identifiers (CAN 2.0A).</li>
+          <li><strong>Default Bitrate:</strong> 250 kbit/s (fixed in the current firmware).</li>
+          <li><strong>Default Node-ID:</strong> 10 (decimal), 0x0A (hexadecimal). Range: 1 to 127.</li>
+          <li><strong>NMT State Machine:</strong> Boot-up, Pre-Operational, Operational, and Stopped states supported.</li>
+          <li><strong>Heartbeat Producer:</strong> Transmitted on <code>0x700 + Node-ID</code> (0x70A default) every 1000 ms.</li>
+        </ul>
+
+        <h3>NMT Master Command Reference</h3>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="width: 25%;">Command Name</th>
+              <th style="width: 15%;">Byte 0</th>
+              <th style="width: 20%;">Byte 1</th>
+              <th>State Transition / Effect</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Start Remote Node</strong></td>
+              <td><code>0x01</code></td>
+              <td>Target Node-ID or <code>0x00</code> (all)</td>
+              <td>Enables Operational state. PDO transmission and reception activated.</td>
+            </tr>
+            <tr>
+              <td><strong>Stop Remote Node</strong></td>
+              <td><code>0x02</code></td>
+              <td>Target Node-ID or <code>0x00</code> (all)</td>
+              <td>Enters Stopped state. PDO and SDO communication stops. <strong>The valve output is not de-energized</strong>: the last reference is held.</td>
+            </tr>
+            <tr>
+              <td><strong>Enter Pre-Operational</strong></td>
+              <td><code>0x80</code></td>
+              <td>Target Node-ID or <code>0x00</code> (all)</td>
+              <td>Stops PDOs; SDO communication remains active for commissioning. The last current reference is held.</td>
+            </tr>
+            <tr>
+              <td><strong>Reset Node</strong></td>
+              <td><code>0x81</code></td>
+              <td>Target Node-ID or <code>0x00</code> (all)</td>
+              <td>Triggers hardware MCU reboot and re-initialization.</td>
+            </tr>
+            <tr>
+              <td><strong>Reset Communication</strong></td>
+              <td><code>0x82</code></td>
+              <td>Target Node-ID or <code>0x00</code> (all)</td>
+              <td>Restarts the whole controller, as Reset Node does.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>Heartbeat State Values</h3>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="width: 20%;">Payload Byte 0</th>
+              <th style="width: 30%;">NMT State</th>
+              <th>Operational Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>0x00</code></td>
+              <td><strong>Boot-up</strong></td>
+              <td>Transmitted once upon microcontroller power-up or reboot.</td>
+            </tr>
+            <tr>
+              <td><code>0x04</code></td>
+              <td><strong>Stopped</strong></td>
+              <td>PDO and SDO communication stopped. <strong>The valve output is not de-energized</strong>: the last current reference is held.</td>
+            </tr>
+            <tr>
+              <td><code>0x05</code></td>
+              <td><strong>Operational</strong></td>
+              <td>Normal operating state; RPDO1 commands active and TPDO telemetry running.</td>
+            </tr>
+            <tr>
+              <td><code>0x7F</code></td>
+              <td><strong>Pre-Operational</strong></td>
+              <td>Configuration state; SDO active, PDO processing suspended. The last current reference is held.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="dist-telegrams" class="doc-section">
+        <h2>Telegram Summary & Timing</h2>
+        <p>The table below summarizes frame formats, COB-IDs, byte layouts, and endianness for default Node-ID 10 (0x0A):</p>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Telegram</th>
+              <th>COB-ID</th>
+              <th>Direction</th>
+              <th>Cycle / Trigger</th>
+              <th>DLC</th>
+              <th>Byte Mapping & Endianness</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>NMT Command</strong></td>
+              <td><code>0x000</code></td>
+              <td>Master -> Node</td>
+              <td>On startup / state change</td>
+              <td>2</td>
+              <td>Byte 0: Command (<code>01</code>=Start, <code>02</code>=Stop, <code>80</code>=Pre-Op, <code>82</code>=Reset Comm)<br>Byte 1: Target Node-ID (<code>0A</code>)</td>
+            </tr>
+            <tr>
+              <td><strong>Heartbeat / Boot-up</strong></td>
+              <td><code>0x70A</code></td>
+              <td>Node -> Master</td>
+              <td>1000 ms periodic</td>
+              <td>1</td>
+              <td>Byte 0: NMT state (<code>00</code>=Boot-up, <code>04</code>=Stopped, <code>05</code>=Operational, <code>7F</code>=Pre-Operational)</td>
+            </tr>
+            <tr>
+              <td><strong>RPDO1 (EV1 Command)</strong></td>
+              <td><code>0x20A</code></td>
+              <td>Master -> Node</td>
+              <td>Cyclic (10 - 50 ms)</td>
+              <td>4</td>
+              <td>Bytes 0..1: <code>CH1_Ref</code> (Unsigned 16-bit, <strong>Little-endian</strong>)<br>Bytes 2..3: Reserved (send <code>00 00</code>)</td>
+            </tr>
+            <tr>
+              <td><strong>TPDO1 (Analog Feedback)</strong></td>
+              <td><code>0x18A</code></td>
+              <td>Node -> Master</td>
+              <td>10 ms periodic</td>
+              <td>8</td>
+              <td>Bytes 0..1: <code>Iread_EV1</code> (Signed 16-bit, <strong>Big-endian</strong>, mA)<br>Bytes 2..3: Reserved (<code>00 00</code>)<br>Bytes 4..5: <code>Vread_EXT</code> (Signed 16-bit, Big-endian, mV; <code>-123</code> = disconnected)<br>Bytes 6..7: <code>Vread_SPP</code> (Signed 16-bit, Big-endian, mV supply voltage)</td>
+            </tr>
+            <tr>
+              <td><strong>TPDO2 (Fault Telemetry)</strong></td>
+              <td><code>0x28A</code></td>
+              <td>Node -> Master</td>
+              <td>100 ms periodic</td>
+              <td>3</td>
+              <td>Byte 0: <code>ErrorEV1</code> (Unsigned 8-bit fault bitmask)<br>Bytes 1..2: Reserved (<code>00 00</code>)</td>
+            </tr>
+            <tr>
+              <td><strong>EMCY (Emergency)</strong></td>
+              <td><code>0x08A</code></td>
+              <td>Node -> Master</td>
+              <td>Asynchronous on fault</td>
+              <td>8</td>
+              <td>Bytes 0..1: Emergency error code<br>Byte 2: Error register (0x1001)<br>Byte 3: EV1 fault bitmask<br>Bytes 4..7: Reserved</td>
+            </tr>
+            <tr>
+              <td><strong>SDO Request</strong></td>
+              <td><code>0x60A</code></td>
+              <td>Master -> Node</td>
+              <td>On demand</td>
+              <td>8</td>
+              <td>Byte 0: Command specifier<br>Bytes 1..2: Object Index (Little-endian)<br>Byte 3: Sub-index<br>Bytes 4..7: Payload data (Little-endian)</td>
+            </tr>
+            <tr>
+              <td><strong>SDO Response</strong></td>
+              <td><code>0x58A</code></td>
+              <td>Node -> Master</td>
+              <td>Upon SDO request</td>
+              <td>8</td>
+              <td>Byte 0: Response specifier (<code>60</code>=Success, <code>80</code>=Abort)<br>Bytes 1..2: Object Index<br>Byte 3: Sub-index<br>Bytes 4..7: Data or abort code</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="small">Important: Note that RPDO1 command setpoint is transmitted Little-endian, while TPDO1 telemetry fields are transmitted Big-endian.</p>
+      </section>
+
+      <section id="pdo-interface" class="doc-section">
+        <h2>Process Data Objects (PDO)</h2>
+        <p>In Operational state, real-time control and telemetry are handled by cyclic PDOs. The CVP5-C delivers 1 Receive PDO (command setpoint) and 2 Transmit PDOs (feedback and diagnostics).</p>
+
+        <h3>RPDO1 - EV1 Current Command Setpoint</h3>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="width: 30%;">Property</th>
+              <th>Configured Value</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Default COB-ID</strong></td>
+              <td><code>0x200 + Node-ID</code> (0x20A for default Node 10)</td>
+            </tr>
+            <tr>
+              <td><strong>Data Length (DLC)</strong></td>
+              <td>4 bytes (Bytes 0..1: active command; Bytes 2..3: padding 00 00)</td>
+            </tr>
+            <tr>
+              <td><strong>Transmission Type</strong></td>
+              <td>254 (Event-driven / asynchronous cyclic)</td>
+            </tr>
+            <tr>
+              <td><strong>Mapped Object</strong></td>
+              <td><code>0x6411:01</code> (CH1_Ref)</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="width: 15%;">Byte Offset</th>
+              <th style="width: 25%;">Field Name</th>
+              <th style="width: 20%;">Data Type</th>
+              <th style="width: 15%;">Endianness</th>
+              <th>Description / Scaling</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>0 .. 1</code></td>
+              <td><code>CH1_Ref</code></td>
+              <td>Unsigned 16-bit</td>
+              <td>Little-endian</td>
+              <td>Raw reference value scaled between 0 and (2<sup>resolution_bits</sup> - 1).</td>
+            </tr>
+            <tr>
+              <td><code>2 .. 3</code></td>
+              <td>Reserved</td>
+              <td>Unsigned 16-bit</td>
+              <td>Little-endian</td>
+              <td>Unused in single-valve model; send <code>00 00</code>.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="callout warning">
+          <div class="callout-title">A zero command does not switch the coil off</div>
+          <p>With <code>raw = 0</code> the controller regulates the <strong>Offset Current</strong> (object <code>0x2102:02</code>, default <strong>200 mA</strong>). To obtain 0 mA at zero command, set the Offset Current to 0. NMT Stop and Pre-Operational do not de-energize the output either: the last received reference is held. To guarantee a de-energized coil, remove the power supply.</p>
+        </div>
+
+        <h3>TPDO1 - Real-Time Analog Telemetry</h3>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="width: 30%;">Property</th>
+              <th>Configured Value</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Default COB-ID</strong></td>
+              <td><code>0x180 + Node-ID</code> (0x18A for default Node 10)</td>
+            </tr>
+            <tr>
+              <td><strong>Data Length (DLC)</strong></td>
+              <td>8 bytes</td>
+            </tr>
+            <tr>
+              <td><strong>Transmission Period</strong></td>
+              <td>10 ms (cyclic)</td>
+            </tr>
+            <tr>
+              <td><strong>Mapped Objects</strong></td>
+              <td><code>0x6401:01</code> (Iread_EV1), <code>0x6401:03</code> (Vread_EXT), <code>0x6401:04</code> (Vread_SPP)</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="width: 15%;">Byte Offset</th>
+              <th style="width: 25%;">Field Name</th>
+              <th style="width: 20%;">Data Type</th>
+              <th style="width: 15%;">Endianness</th>
+              <th>Description / Engineering Unit</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>0 .. 1</code></td>
+              <td><code>Iread_EV1</code></td>
+              <td>Signed 16-bit</td>
+              <td>Big-endian</td>
+              <td>Measured solenoid coil current in <strong>milliamps (mA)</strong>.</td>
+            </tr>
+            <tr>
+              <td><code>2 .. 3</code></td>
+              <td>Unused EV2 field</td>
+              <td>Signed 16-bit</td>
+              <td>Big-endian</td>
+              <td>Inactive in single-valve configuration (reads <code>00 00</code>).</td>
+            </tr>
+            <tr>
+              <td><code>4 .. 5</code></td>
+              <td><code>Vread_EXT</code></td>
+              <td>Signed 16-bit</td>
+              <td>Big-endian</td>
+              <td>External analog input in <strong>mV</strong>. Value <code>-123</code> (0xFF85) indicates unconnected.</td>
+            </tr>
+            <tr>
+              <td><code>6 .. 7</code></td>
+              <td><code>Vread_SPP</code></td>
+              <td>Signed 16-bit</td>
+              <td>Big-endian</td>
+              <td>Controller power supply voltage in <strong>millivolts (mV)</strong> (e.g. 24000 = 24.0 V).</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>TPDO2 - Fault Status Telemetry</h3>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="width: 30%;">Property</th>
+              <th>Configured Value</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Default COB-ID</strong></td>
+              <td><code>0x280 + Node-ID</code> (0x28A for default Node 10)</td>
+            </tr>
+            <tr>
+              <td><strong>Data Length (DLC)</strong></td>
+              <td>3 bytes (Byte 0: EV1 fault byte; Bytes 1..2: unused padding 00 00)</td>
+            </tr>
+            <tr>
+              <td><strong>Transmission Period</strong></td>
+              <td>100 ms</td>
+            </tr>
+            <tr>
+              <td><strong>Mapped Object</strong></td>
+              <td><code>0x6421:01</code> (ErrorEV1)</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p>The meaning of each fault bit is listed in <a href="diagnostics.html#fault-bits">Diagnostics</a>.</p>
+      </section>
+
+      <section id="dist-scaling" class="doc-section">
+        <h2>Current Reference Scaling</h2>
+        <p>The controller regulates coil current based on the active calibration parameters in object <code>0x2102</code> (Maximum Current, Offset Current, and Command Resolution Bits). The PLC master must compute the raw integer command from the desired physical current in milliamps (I_mA):</p>
+
+        <div class="callout">
+          <div class="callout-title">Setpoint Conversion Formula</div>
+          <div style="font-family: ui-monospace, Consolas, monospace; font-size: 13.5px; line-height: 1.7; margin-top: 8px;">
+            <strong>max_raw</strong> = (2<sup>resolution_bits</sup>) - 1<br><br>
+            <strong>if</strong> (I_mA &le; 0):<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;raw = 0<br>
+            <strong>else if</strong> (I_max &le; I_offset):<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;raw = (I_mA &ge; I_max) ? max_raw : 0<br>
+            <strong>else</strong>:<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;clamped_I = clamp(I_mA, I_offset, I_max)<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;raw = round( (clamped_I - I_offset) &times; max_raw / (I_max - I_offset) )<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;raw = clamp(raw, 0, max_raw)
+          </div>
+        </div>
+
+        <h4>Practical Calculation Example (Default Settings)</h4>
+        <ul>
+          <li>Configured Maximum Current (I_max): <code>1000 mA</code> (Object <code>0x2102:01</code>)</li>
+          <li>Configured Offset Current (I_offset): <code>200 mA</code> (Object <code>0x2102:02</code>)</li>
+          <li>Command Resolution: <code>8 bits</code> (max_raw = 255, Object <code>0x2102:0A</code>)</li>
+          <li>Target Setpoint: <code>600 mA</code></li>
+        </ul>
+        <pre><code>Span = 1000 mA - 200 mA = 800 mA
+Effective current above offset = 600 mA - 200 mA = 400 mA
+Ratio = 400 / 800 = 0.5 (50.0%)
+raw = round(0.5 * 255) = round(127.5) = 128 = 0x0080
+
+RPDO1 Transmitted Payload (Little-endian):
+CAN-ID: 0x20A   DLC: 4   DATA: 80 00 00 00</code></pre>
+
+        <h4>16-bit High Resolution Mode</h4>
+        <p>When object <code>0x2102:0A</code> is configured to <code>16 bits</code> (max_raw = 65535), the resolution is 1 mA / 65.5 counts:</p>
+        <pre><code>raw = round(0.5 * 65535) = 32768 = 0x8000
+
+RPDO1 Transmitted Payload (Little-endian):
+CAN-ID: 0x20A   DLC: 4   DATA: 00 80 00 00</code></pre>
+      </section>
+
+      <section id="dist-sdo" class="doc-section">
+        <h2>SDO Commissioning & Storage</h2>
+        <p>SDO services use expedited transfers on COB-ID <code>0x600 + Node-ID</code> (requests) and <code>0x580 + Node-ID</code> (responses). Below are standard master commissioning sequences:</p>
+
+        <h4>1. Verify Device Identification (Object 0x1018)</h4>
+        <p>Read Vendor ID (sub 1), Product Code (sub 2), Revision (sub 3), and Serial Number (sub 4):</p>
+        <pre><code>; Read Vendor ID (0x1018:01)
+TX: CAN ID 60Ah   DLC 8   DATA: 40 18 10 01 00 00 00 00
+RX: CAN ID 58Ah   DLC 8   DATA: 43 18 10 01 01 00 00 00   ; Vendor ID = 1
+
+; Read Serial Number (0x1018:04)
+TX: CAN ID 60Ah   DLC 8   DATA: 40 18 10 04 00 00 00 00
+RX: CAN ID 58Ah   DLC 8   DATA: 43 18 10 04 01 00 00 00   ; current firmware reports 1 on every unit</code></pre>
+
+        <h4>2. Configure Valve Operating Parameters (Object 0x2102)</h4>
+        <p>Example: Setting EV1 Maximum Current to <code>1200 mA</code> (0x04B0, 16-bit unsigned, sub-index 1):</p>
+        <pre><code>TX: CAN ID 60Ah   DLC 8   DATA: 2B 02 21 01 B0 04 00 00
+RX: CAN ID 58Ah   DLC 8   DATA: 60 02 21 01 00 00 00 00   ; 0x60 indicates successful write</code></pre>
+
+        <p>Example: Setting Dither Frequency to <code>150 Hz</code> (Object <code>0x2105:05</code>, range 50 - 300 Hz):</p>
+        <pre><code>TX: CAN ID 60Ah   DLC 8   DATA: 2B 05 21 05 96 00 00 00   ; 150 decimal = 0x0096
+RX: CAN ID 58Ah   DLC 8   DATA: 60 05 21 05 00 00 00 00</code></pre>
+
+        <div class="callout warning">
+          <div class="callout-title">Replace EDS / XDD files downloaded before 15 December 2026</div>
+          <p>Revision 1 of the EDS and XDD files listed object <code>0x2105</code> in the wrong order (Dither Frequency on sub-index 3). Writing the dither frequency to sub-index 3 starts the EV1 mapping cycle, which drives the coil up to <strong>100% PWM</strong>. Download revision 2 and re-import it in your master configuration.</p>
+        </div>
+
+        <h4>3. Commit Parameters to Non-Volatile Flash (Object 0x1010:01)</h4>
+        <p>To persist modified settings across power cycles, write the ASCII signature <code>"save"</code> (hex <code>0x73 0x61 0x76 0x65</code>, little-endian word <code>0x65766173</code>) to object <code>0x1010:01</code>:</p>
+        <pre><code>TX: CAN ID 60Ah   DLC 8   DATA: 23 10 10 01 73 61 76 65
+RX: CAN ID 58Ah   DLC 8   DATA: 60 10 10 01 00 00 00 00   ; Stored successfully</code></pre>
+
+        <h4>4. Restore Factory Defaults (Object 0x1011:01)</h4>
+        <p>To wipe user calibration and revert all parameters to factory defaults, write the ASCII signature <code>"load"</code> (hex <code>0x6C 0x6F 0x61 0x64</code>) to object <code>0x1011:01</code>:</p>
+        <pre><code>TX: CAN ID 60Ah   DLC 8   DATA: 23 11 10 01 6C 6F 61 64
+RX: CAN ID 58Ah   DLC 8   DATA: 60 11 10 01 00 00 00 00   ; Reset scheduled</code></pre>
+      </section>
+
+      <section id="dist-nodeid-lss" class="doc-section">
+        <h2>Node-ID Setup via SDO & LSS</h2>
+        <p>The CVP5-C supports two independent methods for changing its CANopen Node-ID:</p>
+
+        <h4>Method A: Direct SDO Write (Recommended when current Node-ID is known)</h4>
+        <ol>
+          <li>Write new Node-ID to object <code>0x2106:00</code> (e.g., set Node-ID to <code>11</code> / <code>0x0B</code>):
+            <pre><code>TX: CAN ID 60Ah   DLC 8   DATA: 2F 06 21 00 0B 00 00 00
+RX: CAN ID 58Ah   DLC 8   DATA: 60 06 21 00 00 00 00 00</code></pre>
+          </li>
+          <li>Store parameters to flash:
+            <pre><code>TX: CAN ID 60Ah   DLC 8   DATA: 23 10 10 01 73 61 76 65
+RX: CAN ID 58Ah   DLC 8   DATA: 60 10 10 01 00 00 00 00</code></pre>
+          </li>
+          <li>Restart the controller using the NMT frame:
+            <pre><code>TX: CAN ID 000h   DLC 2   DATA: 82 0A</code></pre>
+          </li>
+          <li>Wait for new boot-up message on CAN-ID <code>0x70B</code> (Node 11).</li>
+        </ol>
+
+        <h4>Method B: Layer Setting Services (CiA 305 LSS)</h4>
+        <p>When the existing Node-ID is unknown or unconfigured, selective LSS configuration can be performed using master request ID <code>0x7E5</code> and slave response ID <code>0x7E4</code>, addressing the device by its 128-bit identity (Vendor ID, Product Code, Revision, Serial Number). Current firmware reports <code>1</code> for all four fields on every unit, so <strong>connect one device at a time</strong>:</p>
+        <pre><code>; 1. Switch Selective Mode by Identity (Vendor, Product, Revision, Serial)
+TX: CAN ID 7E5h   DLC 8   DATA: 40 [Vendor ID 4-bytes LE] 00 00 00
+TX: CAN ID 7E5h   DLC 8   DATA: 41 [Product Code 4-bytes LE] 00 00 00
+TX: CAN ID 7E5h   DLC 8   DATA: 42 [Revision Number 4-bytes LE] 00 00 00
+TX: CAN ID 7E5h   DLC 8   DATA: 43 [Serial Number 4-bytes LE] 00 00 00
+RX: CAN ID 7E4h   DLC 8   DATA: 44 00 00 00 00 00 00 00   ; Acknowledged
+
+; 2. Configure Node-ID to 11 (0x0B)
+TX: CAN ID 7E5h   DLC 8   DATA: 11 0B 00 00 00 00 00 00
+RX: CAN ID 7E4h   DLC 8   DATA: 11 00 00 00 00 00 00 00   ; Accepted
+
+; 3. Store LSS Configuration to Non-Volatile Memory
+TX: CAN ID 7E5h   DLC 8   DATA: 17 00 00 00 00 00 00 00
+RX: CAN ID 7E4h   DLC 8   DATA: 17 00 00 00 00 00 00 00   ; Saved
+
+; 4. Switch LSS Global Mode back to Waiting
+TX: CAN ID 7E5h   DLC 8   DATA: 04 00 00 00 00 00 00 00</code></pre>
+      </section>
+
+      <section id="telegram-examples" class="doc-section">
+        <h2>Telegram Examples</h2>
+        
+        <h4>Start Node into Operational State (NMT)</h4>
+        <pre><code>CAN-ID: 0x000   DLC: 2   DATA: 01 0A</code></pre>
+        <p>Where 01 = Start command, 0A = Target Node-ID 10.</p>
+
+        <h4>Command EV1 to 500 mA (RPDO1)</h4>
+        <pre><code>CAN-ID: 0x20A   DLC: 4   DATA: 60 00 00 00</code></pre>
+        <p>The command is a scaled value, <strong>not milliamps</strong>. With the default settings (Max Current 1000 mA, Offset Current 200 mA, 8 bits): raw = (500 - 200) x 255 / (1000 - 200) = 96 = 0x60. Any raw value above 255 in 8-bit mode commands the maximum current.</p>
+
+        <h4>Read EV1 Maximum Current via SDO (0x2102:01)</h4>
+        <pre><code>TX: CAN-ID: 0x60A   DLC: 8   DATA: 40 02 21 01 00 00 00 00
+RX: CAN-ID: 0x58A   DLC: 8   DATA: 4B 02 21 01 B0 04 00 00   ; 0x04B0 = 1200 mA</code></pre>
+
+        <h4>Save All Parameters to Non-Volatile Flash (SDO)</h4>
+        <pre><code>TX: CAN-ID: 0x60A   DLC: 8   DATA: 23 10 10 01 73 61 76 65
+RX: CAN-ID: 0x58A   DLC: 8   DATA: 60 10 10 01 00 00 00 00</code></pre>
+      </section>
+
+      <section id="dist-code" class="doc-section">
+        <h2>Sample Code (Python & C)</h2>
+        <p>Integrators can adapt these verified parsing and encoding routines into their host controller runtime:</p>
+
+        <h4>Python Reference Implementation</h4>
+        <pre><code># Python CANopen Master Encoding & Decoding Helpers
+
+def encode_rpdo1(current_ma: float, max_current_ma: float = 1000, 
+                 offset_ma: float = 200, resolution_bits: int = 8) -> bytes:
+    """Encodes physical current (mA) into a 4-byte RPDO1 payload (Little-endian)."""
+    max_raw = (1 &lt;&lt; resolution_bits) - 1
+    if current_ma &lt;= 0:
+        raw = 0
+    elif max_current_ma &lt;= offset_ma:
+        raw = max_raw if current_ma &gt;= max_current_ma else 0
+    else:
+        clamped_current = max(offset_ma, min(current_ma, max_current_ma))
+        raw = round(((clamped_current - offset_ma) * max_raw) / (max_current_ma - offset_ma))
+    raw = max(0, min(raw, max_raw))
+    # 2 bytes raw little-endian + 2 bytes padding
+    return raw.to_bytes(2, byteorder='little') + b'\x00\x00'
+
+
+def decode_tpdo1(payload: bytes):
+    """Decodes 8-byte TPDO1 payload (Big-endian fields). Returns (I_ma, V_ext, V_spp)."""
+    if len(payload) &lt; 8:
+        raise ValueError("TPDO1 payload must be 8 bytes")
+    i_meas_ma = int.from_bytes(payload[0:2], byteorder='big', signed=True)
+    vext_mv = int.from_bytes(payload[4:6], byteorder='big', signed=True)
+    vspp_mv = int.from_bytes(payload[6:8], byteorder='big', signed=True)
+    v_ext = None if vext_mv == -123 else (vext_mv / 1000.0)
+    v_spp = None if vspp_mv == -123 else (vspp_mv / 1000.0)
+    return i_meas_ma, v_ext, v_spp
+
+
+def decode_tpdo2(payload: bytes):
+    """Decodes 3-byte TPDO2 fault status. Returns active fault list."""
+    if len(payload) &lt; 1:
+        return []
+    err_byte = payload[0]
+    faults = []
+    if err_byte &amp; 0x01: faults.append("CURRENT_NOT_REACHED")
+    if err_byte &amp; 0x02: faults.append("OPEN_CIRCUIT")
+    if err_byte &amp; 0x04: faults.append("CURRENT_CONTROL_ERROR")
+    if err_byte &amp; 0x08: faults.append("CAN_BUS_ERROR")
+    if err_byte &amp; 0x10: faults.append("SUPPLY_VOLTAGE_ERROR")
+    return faults</code></pre>
+
+        <h4>ANSI C / C++ Reference Implementation</h4>
+        <pre><code>// ANSI C CANopen Master Driver Snippet for Embedded PLC / Controllers
+#include &lt;stdint.h&gt;
+#include &lt;string.h&gt;
+
+#pragma pack(push, 1)
+typedef struct {
+    uint16_t ch1_ref;     // Little-endian raw current command
+    uint16_t reserved;    // Always 0x0000
+} CVP5C_RPDO1_t;
+
+typedef struct {
+    int16_t  iread_ev1;   // Big-endian coil current in mA
+    int16_t  unused_ev2;  // Not used
+    int16_t  vread_ext;   // Big-endian external voltage (-123 mV if unused)
+    int16_t  vread_spp;   // Big-endian supply voltage in mV
+} CVP5C_TPDO1_t;
+
+typedef struct {
+    uint8_t  error_ev1;   // Bit 0..4 fault flags
+    uint8_t  unused1;
+    uint8_t  unused2;
+} CVP5C_TPDO2_t;
+#pragma pack(pop)
+
+// Convert mA to RPDO1 raw command
+void CVP5C_BuildRPDO1(uint8_t dest[4], float current_ma, float max_ma, float offset_ma, uint8_t bits) {
+    uint16_t max_raw = (1 &lt;&lt; bits) - 1;
+    uint16_t raw = 0;
+    if (current_ma &gt; offset_ma &amp;&amp; max_ma &gt; offset_ma) {
+        float norm = (current_ma - offset_ma) / (max_ma - offset_ma);
+        if (norm &gt; 1.0f) norm = 1.0f;
+        raw = (uint16_t)(norm * max_raw + 0.5f);
+    }
+    dest[0] = (uint8_t)(raw &amp; 0xFF);
+    dest[1] = (uint8_t)((raw &gt;&gt; 8) &amp; 0xFF);
+    dest[2] = 0x00;
+    dest[3] = 0x00;
+}
+
+// Unpack big-endian TPDO1 analog feedback
+void CVP5C_ParseTPDO1(const uint8_t src[8], int16_t *pCurrent_mA, float *pSupply_V) {
+    int16_t raw_current = (int16_t)((src[0] &lt;&lt; 8) | src[1]);
+    int16_t raw_vspp    = (int16_t)((src[6] &lt;&lt; 8) | src[7]);
+    if (pCurrent_mA) *pCurrent_mA = raw_current;
+    if (pSupply_V)   *pSupply_V = (float)raw_vspp / 1000.0f;
+}</code></pre>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Corporate Footer matching galileo.engineering -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <img src="assets/images/galileo_logo.png" alt="Galileo Engineering" class="footer-logo">
+        <div class="footer-text">
+          Tutti i diritti riservati &copy; <strong>Galileo Engineering s.r.l.</strong> - Via Cavallotti 16 - 42122 Reggio Emilia - Italy<br>
+          Electronics Division - CVP5-C Series Technical Documentation Portal
+        </div>
+      </div>
+      <div class="footer-right">
+        CANopen&reg; is a registered community trademark of CAN in Automation e.V.
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diagnostics and Faults - Galileo Engineering CVP5-C</title>
+  <meta name="description" content="Status LED, TPDO2 fault bits and master safety rules for the CVP5-C.">
+  <link rel="icon" href="assets/images/app_icon_v2.ico" type="image/x-icon">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+
+  <header class="top-navbar">
+    <div class="brand-group">
+      <a href="index.html">
+        <img src="assets/images/galileo_logo.png" alt="Galileo Engineering" class="brand-logo">
+        <div class="brand-divider"></div>
+        <div>
+          <div class="brand-title">Galileo Engineering</div>
+          <div class="brand-subtitle">CVP5-C CANopen Technical Documentation</div>
+        </div>
+      </a>
+    </div>
+    <nav class="top-nav" aria-label="Site pages">
+      <a href="index.html">Overview</a>
+      <a href="wiring.html">Wiring</a>
+      <a href="software.html">Software</a>
+      <a href="canopen-integration.html">CANopen</a>
+      <a href="object-dictionary.html">Object Dictionary</a>
+      <a href="diagnostics.html" class="active" aria-current="page">Diagnostics</a>
+      <a href="downloads.html">Downloads</a>
+    </nav>
+    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      <span>Menu</span>
+    </button>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <div class="docs-container">
+
+    <aside class="sidebar" id="docSidebar">
+      <div class="sidebar-mobile-header">
+        <span class="sidebar-mobile-title">Documentation Menu</span>
+        <button class="sidebar-close-btn" id="sidebarCloseBtn" aria-label="Close menu">&times;</button>
+      </div>
+
+      <div class="sidebar-pages">
+        <div class="sidebar-section-title">Pages</div>
+        <ul class="sidebar-menu">
+          <li><a href="index.html">Overview</a></li>
+          <li><a href="wiring.html">Wiring</a></li>
+          <li><a href="software.html">Software</a></li>
+          <li><a href="canopen-integration.html">CANopen</a></li>
+          <li><a href="object-dictionary.html">Object Dictionary</a></li>
+          <li><a href="diagnostics.html" class="active">Diagnostics</a></li>
+          <li><a href="downloads.html">Downloads</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-section-title">On this page</div>
+      <ul class="sidebar-menu sidebar-toc">
+        <li><a href="#system-diagnostics">RGB Status LED</a></li>
+        <li><a href="#fault-bits">TPDO2 Fault Bits</a></li>
+        <li><a href="#safety-rules">Master Safety Rules</a></li>
+      </ul>
+    </aside>
+
+    <main class="content">
+
+      <div class="doc-hero">
+        <h1>Diagnostics & Faults</h1>
+        <p class="lead">What the status LED and the TPDO2 fault bits mean, and how the master must react.</p>
+      </div>
+
+      <section id="system-diagnostics" class="doc-section">
+        <h2>RGB Status LED</h2>
+        <p>The CVP5-C integrates two layers of diagnostics: a physical RGB three-color status LED visible on the enclosure, and continuous CAN bus error telemetry.</p>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="width: 25%;">LED State</th>
+              <th style="width: 30%;">Operational Condition</th>
+              <th>Diagnostic Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Green Steady</strong></td>
+              <td>Normal operation</td>
+              <td>Current regulation active.</td>
+            </tr>
+            <tr>
+              <td><strong>Green, short blue flash every second</strong></td>
+              <td>Minimum current</td>
+              <td>Measured current at or near the Offset Current.</td>
+            </tr>
+            <tr>
+              <td><strong>Green, short red flash every second</strong></td>
+              <td>Requested current not reached</td>
+              <td>TPDO2 bit 0: check supply voltage and coil resistance.</td>
+            </tr>
+            <tr>
+              <td><strong>Red Steady, short green flash every second</strong></td>
+              <td>Open circuit</td>
+              <td>TPDO2 bit 1: check valve coil and wiring.</td>
+            </tr>
+            <tr>
+              <td><strong>Red Steady, short blue flash every second</strong></td>
+              <td>Short circuit</td>
+              <td>TPDO2 bit 2: check valve coil and wiring.</td>
+            </tr>
+            <tr>
+              <td><strong>Red Steady</strong></td>
+              <td>Supply voltage out of range</td>
+              <td>TPDO2 bit 4: check the power supply.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="fault-bits" class="doc-section">
+        <h2>TPDO2 Fault Bits</h2>
+        <p>TPDO2 publishes the 8-bit fault bitmask for EV1 (Object <code>0x6421:01</code>) every 100 ms on CAN-ID <code>0x280 + Node-ID</code> (0x28A):</p>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="width: 10%;">Bit</th>
+              <th style="width: 25%;">Fault Name</th>
+              <th style="width: 15%;">Detection Speed</th>
+              <th>Diagnostic Description & Master Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>Bit 0</code></td>
+              <td><strong>Requested Current Not Reached (I_MAX)</strong></td>
+              <td>About 0.5 s</td>
+              <td>The output is at full duty cycle but the current stays below the reference: supply voltage too low for the coil resistance. Signalling only, the output stays active.</td>
+            </tr>
+            <tr>
+              <td><code>Bit 1</code></td>
+              <td><strong>Open Circuit Detected</strong></td>
+              <td>10 ms</td>
+              <td>Coil resistance is infinite or wiring is disconnected. Solenoid cannot be energized.</td>
+            </tr>
+            <tr>
+              <td><code>Bit 2</code></td>
+              <td><strong>Current Control / Short Circuit</strong></td>
+              <td><strong>5 ms</strong> fast cutoff</td>
+              <td>Current regulation loop out of bounds or solenoid short-circuit detected. The hardware driver automatically cuts off output drive within 5 ms to protect switching silicon.</td>
+            </tr>
+            <tr>
+              <td><code>Bit 3</code></td>
+              <td><strong>CAN Bus Error</strong></td>
+              <td>200 ms</td>
+              <td>Only when the reference comes from another CAN node (0x2102:0B = 2): no reference received within the timeout.</td>
+            </tr>
+            <tr>
+              <td><code>Bit 4</code></td>
+              <td><strong>Supply Voltage Error</strong></td>
+              <td>Continuous</td>
+              <td>Power supply voltage is outside the 11 - 32 Vdc alarm thresholds (rated supply: 12 - 30 Vdc).</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="safety-rules" class="doc-section">
+        <h2>Master Safety Rules</h2>
+        <div class="callout warning">
+          <div class="callout-title">Master Safety Watchdog Rules</div>
+          <ul>
+            <li><strong>Continuous Heartbeat Supervision:</strong> The PLC master must supervise heartbeat reception on <code>0x700 + Node-ID</code>. If heartbeat is absent for more than 3 consecutive periods (timeout threshold: 2.0 s), the master must assume communication loss and disable machine hydraulic enable signals.</li>
+            <li><strong>Immediate Command Clamping:</strong> If Bit 1 (Open Circuit) or Bit 2 (Short Circuit) is asserted in TPDO2, the PLC master must immediately set the command to 0 to allow safe fault clearing. This leaves the Offset Current on the coil: remove the power supply if a de-energized valve is required.</li>
+          </ul>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Corporate Footer matching galileo.engineering -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <img src="assets/images/galileo_logo.png" alt="Galileo Engineering" class="footer-logo">
+        <div class="footer-text">
+          Tutti i diritti riservati &copy; <strong>Galileo Engineering s.r.l.</strong> - Via Cavallotti 16 - 42122 Reggio Emilia - Italy<br>
+          Electronics Division - CVP5-C Series Technical Documentation Portal
+        </div>
+      </div>
+      <div class="footer-right">
+        CANopen&reg; is a registered community trademark of CAN in Automation e.V.
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

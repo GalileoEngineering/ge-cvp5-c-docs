@@ -15,10 +15,10 @@ Source:
 Important integration note:
 
 The object dictionary contains entries for firmware variants and future
-configurations. The distributor integration manual describes the current
+configurations. The CANopen Integration page of the site describes the current
 delivered configuration: EV1 only, no digital outputs, and no external analog
 input. For this configuration, implement the PDO and SDO objects marked as
-active in the manual.
+active in that page.
 
 Revision 2 (15 December 2026):
 

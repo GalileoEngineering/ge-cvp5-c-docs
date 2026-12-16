@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Downloads and Changelog - Galileo Engineering CVP5-C</title>
+  <meta name="description" content="CVP5-C datasheet, PyCanGui installer, EDS and XDD files, release notes.">
+  <link rel="icon" href="assets/images/app_icon_v2.ico" type="image/x-icon">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+
+  <header class="top-navbar">
+    <div class="brand-group">
+      <a href="index.html">
+        <img src="assets/images/galileo_logo.png" alt="Galileo Engineering" class="brand-logo">
+        <div class="brand-divider"></div>
+        <div>
+          <div class="brand-title">Galileo Engineering</div>
+          <div class="brand-subtitle">CVP5-C CANopen Technical Documentation</div>
+        </div>
+      </a>
+    </div>
+    <nav class="top-nav" aria-label="Site pages">
+      <a href="index.html">Overview</a>
+      <a href="wiring.html">Wiring</a>
+      <a href="software.html">Software</a>
+      <a href="canopen-integration.html">CANopen</a>
+      <a href="object-dictionary.html">Object Dictionary</a>
+      <a href="diagnostics.html">Diagnostics</a>
+      <a href="downloads.html" class="active" aria-current="page">Downloads</a>
+    </nav>
+    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      <span>Menu</span>
+    </button>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <div class="docs-container">
+
+    <aside class="sidebar" id="docSidebar">
+      <div class="sidebar-mobile-header">
+        <span class="sidebar-mobile-title">Documentation Menu</span>
+        <button class="sidebar-close-btn" id="sidebarCloseBtn" aria-label="Close menu">&times;</button>
+      </div>
+
+      <div class="sidebar-pages">
+        <div class="sidebar-section-title">Pages</div>
+        <ul class="sidebar-menu">
+          <li><a href="index.html">Overview</a></li>
+          <li><a href="wiring.html">Wiring</a></li>
+          <li><a href="software.html">Software</a></li>
+          <li><a href="canopen-integration.html">CANopen</a></li>
+          <li><a href="object-dictionary.html">Object Dictionary</a></li>
+          <li><a href="diagnostics.html">Diagnostics</a></li>
+          <li><a href="downloads.html" class="active">Downloads</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-section-title">On this page</div>
+      <ul class="sidebar-menu sidebar-toc">
+        <li><a href="#files">Files</a></li>
+        <li><a href="#changelog-software">PyCanGui Release Notes</a></li>
+        <li><a href="#changelog-documentation">Documentation Updates</a></li>
+        <li><a href="#changelog-device">CVP5 Device Updates</a></li>
+      </ul>
+    </aside>
+
+    <main class="content">
+
+      <div class="doc-hero">
+        <h1>Downloads & Changelog</h1>
+        <p class="lead">Datasheet, Windows installer, CANopen files and release notes.</p>
+      </div>
+
+      <section id="files" class="doc-section">
+        <h2>Files</h2>
+        <div class="download-grid">
+          <div class="download-card">
+            <h4>Official CVP5-C Datasheet</h4>
+            <p>Official Galileo Engineering CVP5-C-M12 PDF technical datasheet with full ratings, dimensions, and connection diagrams.</p>
+            <a href="assets/downloads/datasheets/CVP5-C-M12_Datasheet.pdf" target="_blank" class="download-btn">Download Datasheet (PDF)</a>
+          </div>
+
+          <div class="download-card">
+            <h4>PyCanGui Testing Setup</h4>
+            <p>Windows evaluation package with embedded runtime and bundled PEAK PCAN-Basic drivers for functional testing.</p>
+            <a href="https://github.com/GalileoEngineering/ge-cvp5-c-docs/releases/latest/download/GE_PyCAN_GUI_Setup.exe" class="download-btn">Download Setup (latest version)</a>
+          </div>
+
+          <div class="download-card">
+            <h4>CANopen Master Files (EDS)</h4>
+            <p>Electronic Data Sheet (CiA 306) and XML device descriptions for importing CVP5-C into Codesys, TwinCAT, or PLC masters. <strong>Revision 2, 15 December 2026: replace any file downloaded earlier</strong> (object 0x2105 was listed in the wrong order).</p>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <a href="assets/downloads/canopen/CVP5C_CANopen_ObjectDictionary.eds" download class="download-btn secondary" style="flex: 1;">EDS</a>
+              <a href="assets/downloads/canopen/CVP5C_CANopen_ObjectDictionary.xdd" download class="download-btn secondary" style="flex: 1;">XDD</a>
+              <a href="assets/downloads/canopen/CVP5C_CANopen_ObjectDictionary.xml" download class="download-btn secondary" style="flex: 1;">XML</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="changelog-software" class="doc-section">
+        <h2>PyCanGui Release Notes</h2>
+        <h3>Version 1.1.2 (December 2026)</h3>
+        <p>NMT Stop command and output warning.</p>
+        <ul>
+          <li><strong>NMT STOP command:</strong> added to the sidebar, the NMT menu and the CANBUS tab. Use SET OPERATIONAL to leave the Stopped state.</li>
+          <li><strong>Output warning:</strong> in Stopped and Pre-Operational the GUI now shows "VALVE STILL DRIVEN - Last current held, slider ignored". These NMT states do not de-energize the valve.</li>
+        </ul>
+
+        <h3>Version 1.1.1 (16 December 2026)</h3>
+        <p>Corrected object dictionary.</p>
+        <ul>
+          <li><strong>Dictionary screen:</strong> now shows revision 2 of the dictionary, with <code>0x2105</code> in firmware order (3 = EV1 mapping, 4 = EV2 mapping, 5 = dither frequency). Reading and writing parameters from the GUI already used the correct indexes.</li>
+          <li><strong>Installer:</strong> contains only the dictionary in use and removes those installed by earlier versions.</li>
+        </ul>
+
+        <h3>Version 1.1.0 (9 November 2026)</h3>
+        <p>Support for single-solenoid valves, dictionary navigation and parameter robustness.</p>
+        <ul>
+          <li><strong>Automatic single / dual valve detection:</strong> device capabilities are read on connection (<code>sysconfig_ev_number</code>). With a single active valve (such as CVP5-C, EV1 only), all EV2 controls, readings and alarms are shown as <strong>N.A.</strong> and the valve selector is locked on EV1.</li>
+          <li><strong>Adaptive response chart:</strong> the EV2 trace is hidden on single-valve devices, and the legend is more compact.</li>
+          <li><strong>CANopen guide in the SDO dictionary:</strong> a quick reference in the <em>Dictionary</em> screen summarizes base COB-IDs, byte mapping of analog, digital and error PDOs, and timing and heartbeat rules.</li>
+          <li><strong>Object dictionary filter:</strong> drop-down selector for <em>All objects</em>, <em>Communication</em> (0x1000 - 0x1018), <em>Manufacturer</em> (0x2100 - 0x2107) and <em>Device profile</em> (DS401).</li>
+          <li><strong>Extended Node-ID support:</strong> the accepted range of the target CAN identifier (<code>target_can_id</code>) goes from 1 - 127 to 0 - 127.</li>
+          <li><strong>Factory reset:</strong> restoring defaults keeps the current Node-ID, clears the EV1 non-linear calibration map and sets the dither frequency back to 124 Hz.</li>
+          <li><strong>New Windows installer:</strong> <code>GE_PyCAN_GUI_Setup_v1.1.0.exe</code> (179 MB), with PEAK drivers.</li>
+        </ul>
+
+        <h3>Version 1.0.0 (3 July 2026)</h3>
+        <p>PCAN driver stability, lower CPU load and professional packaging.</p>
+        <ul>
+          <li><strong>PCAN adapter unplug detection:</strong> hardware disconnection is checked in the receive loop, avoiding indefinite waits when the USB cable is removed.</li>
+          <li><strong>No PCAN polling in the graphics thread:</strong> the periodic adapter scan was removed from the main Qt thread, eliminating short interface freezes.</li>
+          <li><strong>Receive pipeline and chart refresh:</strong> the CANopen decoding buffer was reorganized to reduce memory allocation and keep current plotting smooth.</li>
+          <li><strong>Adaptive timeout for dynamic tests:</strong> the maximum time for rise and fall tests is calculated from the current step and the ramp rate (mA/s).</li>
+          <li><strong>Protection during dynamic tests:</strong> tests cannot start while the valve reports active errors, and acquisition stops immediately if an alarm occurs.</li>
+          <li><strong>Official installer:</strong> the PEAK PCAN-Basic installer is included in the PyCanGui setup.</li>
+        </ul>
+
+        <h3>Version 0.1.0 (26 June 2026)</h3>
+        <p>First version of the desktop GUI.</p>
+        <ul>
+          <li><strong>CAN communication:</strong> basic communication with the PCAN-USB adapter.</li>
+          <li><strong>Network management:</strong> node scan and NMT commands (Start, Stop, Pre-Operational, Reset).</li>
+          <li><strong>Measurements:</strong> real-time display of EV1 and EV2 current.</li>
+          <li><strong>SDO:</strong> basic read and write.</li>
+        </ul>
+
+        <p><a href="https://github.com/GalileoEngineering/ge-cvp5-c-docs/releases" target="_blank">All published versions on GitHub</a></p>
+      </section>
+
+      <section id="changelog-documentation" class="doc-section">
+        <h2>Documentation Updates</h2>
+        <h3>Revision of 15 December 2026</h3>
+        <ul>
+          <li><strong>EDS / XDD revision 2:</strong> corrected the order of the <code>0x2105</code> sub-indexes (3 = EV1 mapping, 4 = EV2 mapping, 5 = dither frequency). <strong>Replace any file downloaded earlier.</strong></li>
+          <li><strong>Corrected values:</strong> 500 mA RPDO1 command example, TPDO1 period (10 ms), meaning of the TPDO2 bits, LED states, default values and Node-ID object (<code>0x2106</code>).</li>
+          <li><strong>Offset current:</strong> clarified that the offset current stays applied with a zero command.</li>
+        </ul>
+      </section>
+
+      <section id="changelog-device" class="doc-section">
+        <h2>CVP5 Device Updates</h2>
+        <h3>2026 revision</h3>
+        <ul>
+          <li><strong>Variable dither frequency:</strong> SDO parameter <code>0x2105:5</code> sets the dither frequency between 50 Hz and 300 Hz at run time.</li>
+          <li><strong>Current measurement accuracy:</strong> improved sampling and digital filtering of the current signal, to remove thermal drift and improve linearity.</li>
+          <li><strong>Electromagnetic robustness:</strong> higher immunity to industrial noise, ISO 7637 transients and ESD on the CAN and supply lines.</li>
+          <li><strong>Heat dissipation:</strong> higher efficiency and better heat removal from the power stage at high currents.</li>
+        </ul>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Corporate Footer matching galileo.engineering -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <img src="assets/images/galileo_logo.png" alt="Galileo Engineering" class="footer-logo">
+        <div class="footer-text">
+          Tutti i diritti riservati &copy; <strong>Galileo Engineering s.r.l.</strong> - Via Cavallotti 16 - 42122 Reggio Emilia - Italy<br>
+          Electronics Division - CVP5-C Series Technical Documentation Portal
+        </div>
+      </div>
+      <div class="footer-right">
+        CANopen&reg; is a registered community trademark of CAN in Automation e.V.
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

@@ -1,1 +1,1 @@
-# Prevent GitHub Pages from ignoring files with underscores (like _coverpage.md, _sidebar.md, etc.)
+# Serve the files as they are, without Jekyll

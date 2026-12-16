@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Object Dictionary - Galileo Engineering CVP5-C</title>
+  <meta name="description" content="SDO object dictionary of the CVP5-C with EDS, XDD and XML files.">
+  <link rel="icon" href="assets/images/app_icon_v2.ico" type="image/x-icon">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+
+  <header class="top-navbar">
+    <div class="brand-group">
+      <a href="index.html">
+        <img src="assets/images/galileo_logo.png" alt="Galileo Engineering" class="brand-logo">
+        <div class="brand-divider"></div>
+        <div>
+          <div class="brand-title">Galileo Engineering</div>
+          <div class="brand-subtitle">CVP5-C CANopen Technical Documentation</div>
+        </div>
+      </a>
+    </div>
+    <nav class="top-nav" aria-label="Site pages">
+      <a href="index.html">Overview</a>
+      <a href="wiring.html">Wiring</a>
+      <a href="software.html">Software</a>
+      <a href="canopen-integration.html">CANopen</a>
+      <a href="object-dictionary.html" class="active" aria-current="page">Object Dictionary</a>
+      <a href="diagnostics.html">Diagnostics</a>
+      <a href="downloads.html">Downloads</a>
+    </nav>
+    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      <span>Menu</span>
+    </button>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <div class="docs-container">
+
+    <aside class="sidebar" id="docSidebar">
+      <div class="sidebar-mobile-header">
+        <span class="sidebar-mobile-title">Documentation Menu</span>
+        <button class="sidebar-close-btn" id="sidebarCloseBtn" aria-label="Close menu">&times;</button>
+      </div>
+
+      <div class="sidebar-pages">
+        <div class="sidebar-section-title">Pages</div>
+        <ul class="sidebar-menu">
+          <li><a href="index.html">Overview</a></li>
+          <li><a href="wiring.html">Wiring</a></li>
+          <li><a href="software.html">Software</a></li>
+          <li><a href="canopen-integration.html">CANopen</a></li>
+          <li><a href="object-dictionary.html" class="active">Object Dictionary</a></li>
+          <li><a href="diagnostics.html">Diagnostics</a></li>
+          <li><a href="downloads.html">Downloads</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-section-title">On this page</div>
+      <ul class="sidebar-menu sidebar-toc">
+        <li><a href="#eds-files">EDS / XDD Files</a></li>
+        <li><a href="#sdo-dictionary">Communication & Device Profile Objects (0x1000 - 0x1018)</a></li>
+        <li><a href="#manufacturer-objects">Manufacturer-Specific Objects (0x2102 - 0x2108)</a></li>
+      </ul>
+    </aside>
+
+    <main class="content">
+
+      <div class="doc-hero">
+        <h1>Object Dictionary</h1>
+        <p class="lead">SDO parameters of the CVP5-C, with the EDS, XDD and XML files for your CANopen master.</p>
+      </div>
+
+      <section id="eds-files" class="doc-section">
+        <h2>EDS / XDD Files</h2>
+        <div class="callout warning">
+          <div class="callout-title">Replace EDS / XDD files downloaded before 15 December 2026</div>
+          <p>Revision 1 of the EDS and XDD files listed object <code>0x2105</code> in the wrong order (Dither Frequency on sub-index 3). Writing the dither frequency to sub-index 3 starts the EV1 mapping cycle, which drives the coil up to <strong>100% PWM</strong>. Download revision 2 and re-import it in your master configuration.</p>
+        </div>
+
+        <div class="download-grid">
+          <div class="download-card">
+            <h4>CANopen Master Files (EDS)</h4>
+            <p>Electronic Data Sheet (CiA 306) and XML device descriptions for importing CVP5-C into Codesys, TwinCAT, or PLC masters. <strong>Revision 2, 15 December 2026: replace any file downloaded earlier</strong> (object 0x2105 was listed in the wrong order).</p>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <a href="assets/downloads/canopen/CVP5C_CANopen_ObjectDictionary.eds" download class="download-btn secondary" style="flex: 1;">EDS</a>
+              <a href="assets/downloads/canopen/CVP5C_CANopen_ObjectDictionary.xdd" download class="download-btn secondary" style="flex: 1;">XDD</a>
+              <a href="assets/downloads/canopen/CVP5C_CANopen_ObjectDictionary.xml" download class="download-btn secondary" style="flex: 1;">XML</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="sdo-dictionary" class="doc-section">
+        <h2>Communication & Device Profile Objects (0x1000 - 0x1018)</h2>
+        <p>The CVP5-C integrates a standard expedited SDO server accessible on <code>0x600 + Node-ID</code> (requests) and <code>0x580 + Node-ID</code> (responses). All multi-byte SDO index/sub-index values and numerical data are transferred in <strong>little-endian</strong> format.</p>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="width: 12%;">Index</th>
+              <th style="width: 8%;">Sub</th>
+              <th style="width: 26%;">Name</th>
+              <th style="width: 16%;">Type</th>
+              <th style="width: 8%;">Access</th>
+              <th>Description / Default</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>0x1000</code></td>
+              <td>0</td>
+              <td>Device Type</td>
+              <td>UNSIGNED32</td>
+              <td>ro</td>
+              <td><code>0x00000191</code> (CiA 401 device profile).</td>
+            </tr>
+            <tr>
+              <td><code>0x1001</code></td>
+              <td>0</td>
+              <td>Error Register</td>
+              <td>UNSIGNED8</td>
+              <td>ro</td>
+              <td>Generic error register bitmask.</td>
+            </tr>
+            <tr>
+              <td><code>0x1010</code></td>
+              <td>1</td>
+              <td>Store Parameters</td>
+              <td>UNSIGNED32</td>
+              <td>rw</td>
+              <td>Write ASCII <code>"save"</code> (0x65766173) to persist parameters to non-volatile flash.</td>
+            </tr>
+            <tr>
+              <td><code>0x1011</code></td>
+              <td>1</td>
+              <td>Restore Default Parameters</td>
+              <td>UNSIGNED32</td>
+              <td>rw</td>
+              <td>Write ASCII <code>"load"</code> (0x64616F6C) to restore factory defaults.</td>
+            </tr>
+            <tr>
+              <td><code>0x1017</code></td>
+              <td>0</td>
+              <td>Producer Heartbeat Time</td>
+              <td>UNSIGNED16</td>
+              <td>rw</td>
+              <td>Heartbeat period in milliseconds. Default: <code>1000 ms</code>.</td>
+            </tr>
+            <tr>
+              <td><code>0x1018</code></td>
+              <td>1</td>
+              <td>Vendor ID</td>
+              <td>UNSIGNED32</td>
+              <td>ro</td>
+              <td>Vendor identifier. Current firmware reports <code>1</code>.</td>
+            </tr>
+            <tr>
+              <td><code>0x1018</code></td>
+              <td>2</td>
+              <td>Product Code</td>
+              <td>UNSIGNED32</td>
+              <td>ro</td>
+              <td>Product code. Current firmware reports <code>1</code>.</td>
+            </tr>
+            <tr>
+              <td><code>0x1018</code></td>
+              <td>3</td>
+              <td>Revision Number</td>
+              <td>UNSIGNED32</td>
+              <td>ro</td>
+              <td>Revision number. Current firmware reports <code>1</code>; read the firmware version from <code>0x2107:06</code> (major) and <code>0x2107:07</code> (minor).</td>
+            </tr>
+            <tr>
+              <td><code>0x1018</code></td>
+              <td>4</td>
+              <td>Serial Number</td>
+              <td>UNSIGNED32</td>
+              <td>ro</td>
+              <td>Current firmware reports <code>1</code> on every unit: do not use it to identify a device.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="manufacturer-objects" class="doc-section">
+        <h2>Manufacturer-Specific Objects (0x2102 - 0x2108)</h2>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="width: 12%;">Index</th>
+              <th style="width: 8%;">Sub</th>
+              <th style="width: 26%;">Name</th>
+              <th style="width: 16%;">Type</th>
+              <th style="width: 8%;">Access</th>
+              <th>Range & Function</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>0x2102</code></td>
+              <td>1</td>
+              <td>EV1 Max Current</td>
+              <td>UNSIGNED16</td>
+              <td>rw</td>
+              <td>Maximum solenoid current in mA (1 to 3000 mA). Default: <code>1000 mA</code>.</td>
+            </tr>
+            <tr>
+              <td><code>0x2102</code></td>
+              <td>2</td>
+              <td>EV1 Offset Current</td>
+              <td>UNSIGNED16</td>
+              <td>rw</td>
+              <td>Pedestal offset current in mA (0 to 2000 mA). Default: <code>200 mA</code>.</td>
+            </tr>
+            <tr>
+              <td><code>0x2102</code></td>
+              <td>3</td>
+              <td>EV1 Ramp Up</td>
+              <td>UNSIGNED16</td>
+              <td>rw</td>
+              <td>Acceleration ramp in mA/s (10 to 50000 mA/s). Default: <code>500 mA/s</code>.</td>
+            </tr>
+            <tr>
+              <td><code>0x2102</code></td>
+              <td>4</td>
+              <td>EV1 Ramp Down</td>
+              <td>UNSIGNED16</td>
+              <td>rw</td>
+              <td>Deceleration ramp in mA/s (10 to 50000 mA/s). Default: <code>500 mA/s</code>.</td>
+            </tr>
+            <tr>
+              <td><code>0x2102</code></td>
+              <td>5</td>
+              <td>EV1 Dither Amplitude</td>
+              <td>UNSIGNED16</td>
+              <td>rw</td>
+              <td>Dither amplitude percentage (0 to 20%). Default: <code>10%</code>.</td>
+            </tr>
+            <tr>
+              <td><code>0x2102</code></td>
+              <td>6</td>
+              <td>ConvADC Coefficient</td>
+              <td>UNSIGNED16</td>
+              <td>rw</td>
+              <td>Current sensing calibration multiplier.</td>
+            </tr>
+            <tr>
+              <td><code>0x2102</code></td>
+              <td>8</td>
+              <td>Control Mode</td>
+              <td>UNSIGNED16</td>
+              <td>rw</td>
+              <td>Reference source: 1 - 4 = analog input, 5 = CAN. Default: <code>5</code>.</td>
+            </tr>
+            <tr>
+              <td><code>0x2102</code></td>
+              <td>10</td>
+              <td>Command Resolution</td>
+              <td>UNSIGNED16</td>
+              <td>rw</td>
+              <td>Resolution bits for RPDO1 command (8 to 16 bits). Default: <code>8</code>.</td>
+            </tr>
+            <tr>
+              <td><code>0x2102</code></td>
+              <td>16</td>
+              <td>EV1 Mapping Flag</td>
+              <td>UNSIGNED16</td>
+              <td>rw</td>
+              <td>1 = linearization curve active, 0 = not mapped. Default: <code>0</code>.</td>
+            </tr>
+            <tr>
+              <td><code>0x2105</code></td>
+              <td>3</td>
+              <td>Request EV1 Mapping</td>
+              <td>UNSIGNED16</td>
+              <td>rw</td>
+              <td>Write <code>1</code> to start the EV1 mapping cycle. <strong>Warning: the coil is driven from 0 to 100% PWM.</strong> Current firmware rejects values above 1 (abort <code>0x06090031</code>); earlier firmware starts the cycle with any non-zero value.</td>
+            </tr>
+            <tr>
+              <td><code>0x2105</code></td>
+              <td>4</td>
+              <td>Request EV2 Mapping</td>
+              <td>UNSIGNED16</td>
+              <td>rw</td>
+              <td>Dual-valve models only. Never write it on single-valve units: current firmware rejects it (abort <code>0x06010000</code>), earlier firmware does not.</td>
+            </tr>
+            <tr>
+              <td><code>0x2105</code></td>
+              <td>5</td>
+              <td>Dither Frequency</td>
+              <td>UNSIGNED16</td>
+              <td>rw</td>
+              <td>Configurable dither frequency in Hz (<strong>50 to 300 Hz</strong>). Default: <code>124 Hz</code>.</td>
+            </tr>
+            <tr>
+              <td><code>0x2106</code></td>
+              <td>0</td>
+              <td>CANopen Node-ID</td>
+              <td>UNSIGNED8</td>
+              <td>rw</td>
+              <td>Configures the CANopen Node-ID (1 to 127). Default: <code>10</code>. Active after a reset.</td>
+            </tr>
+            <tr>
+              <td><code>0x2108</code></td>
+              <td>1..101</td>
+              <td>EV1 Linearization Curve</td>
+              <td>INTEGER16</td>
+              <td>ro</td>
+              <td>101-point calibration curve mapping PWM 0..100% to output current.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Corporate Footer matching galileo.engineering -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <img src="assets/images/galileo_logo.png" alt="Galileo Engineering" class="footer-logo">
+        <div class="footer-text">
+          Tutti i diritti riservati &copy; <strong>Galileo Engineering s.r.l.</strong> - Via Cavallotti 16 - 42122 Reggio Emilia - Italy<br>
+          Electronics Division - CVP5-C Series Technical Documentation Portal
+        </div>
+      </div>
+      <div class="footer-right">
+        CANopen&reg; is a registered community trademark of CAN in Automation e.V.
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/site.js"></script>
+</body>
+</html>
