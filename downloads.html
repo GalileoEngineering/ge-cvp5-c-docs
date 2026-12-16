@@ -108,7 +108,14 @@
 
       <section id="changelog-software" class="doc-section">
         <h2>PyCanGui Release Notes</h2>
-        <h3>Version 1.1.1 (December 2026)</h3>
+        <h3>Version 1.1.2 (December 2026)</h3>
+        <p>NMT Stop command and output warning.</p>
+        <ul>
+          <li><strong>NMT STOP command:</strong> added to the sidebar, the NMT menu and the CANBUS tab. Use SET OPERATIONAL to leave the Stopped state.</li>
+          <li><strong>Output warning:</strong> in Stopped and Pre-Operational the GUI now shows "VALVE STILL DRIVEN - Last current held, slider ignored". These NMT states do not de-energize the valve.</li>
+        </ul>
+
+        <h3>Version 1.1.1 (16 December 2026)</h3>
         <p>Corrected object dictionary.</p>
         <ul>
           <li><strong>Dictionary screen:</strong> now shows revision 2 of the dictionary, with <code>0x2105</code> in firmware order (3 = EV1 mapping, 4 = EV2 mapping, 5 = dither frequency). Reading and writing parameters from the GUI already used the correct indexes.</li>
