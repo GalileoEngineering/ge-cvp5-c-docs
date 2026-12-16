@@ -1,7 +1,6 @@
 # Download Center & Risorse
 
-<span class="badge badge-green">Ultima Release: v1.1.0</span>
-<span class="badge badge-blue">Data Rilascio: 09/11/2026</span>
+<span class="badge badge-green">Installer: sempre l'ultima versione</span>
 <span class="badge badge-amber">Pacchetto Distributori: CVP5C Pack</span>
 
 In questa sezione e possibile reperire gli installer ufficiali del software di collaudo, i file di configurazione CANopen per integratori PLC, i manuali e i datasheet tecnici.
@@ -13,14 +12,14 @@ In questa sezione e possibile reperire gli installer ufficiali del software di c
 L'eseguibile di installazione per sistemi Windows include l'applicazione completa compilata, le icone di sistema, i collegamenti desktop e il pacchetto driver certificato PEAK PCAN-Basic.
 
 <div class="callout success">
-  <div class="callout-title">Versione Raccomandata: v1.1.0</div>
+  <div class="callout-title">Versione Raccomandata: la piu recente</div>
   Include la gestione per valvole singole (EV1 only) con indicazione "N.A." su EV2, il box guida CANopen integrato nella schermata dizionario, il filtro categorie e l'ottimizzazione dell'unplug detection.
 </div>
 
 | Risorsa | Versione | Dimensione | Piattaforma | Link Download |
 | :--- | :---: | :---: | :---: | :--- |
-| **PyCanGui Setup Installer** | `v1.1.0` | ~179 MB | Windows 10/11 (64-bit) | [Scarica da GitHub Releases](https://github.com/gbrgnn/GE_PyCAN_GUI/releases/latest ':target=_blank') |
-| **PyCanGui Setup Installer (Precedente)** | `v1.0.0` | ~175 MB | Windows 10/11 (64-bit) | [Scarica v1.0.0 (Archivio)](https://github.com/gbrgnn/GE_PyCAN_GUI/releases/tag/v1.0.0 ':target=_blank') |
+| **PyCanGui Setup Installer** | Ultima | ~180 MB | Windows 10/11 (64-bit) | [Scarica l'installer](https://github.com/GalileoEngineering/ge-cvp5-c-docs/releases/latest/download/GE_PyCAN_GUI_Setup.exe) |
+| **Note e versioni pubblicate** | Tutte | - | - | [Elenco su GitHub Releases](https://github.com/GalileoEngineering/ge-cvp5-c-docs/releases ':target=_blank') |
 
 <div class="callout warning">
   <div class="callout-title">Nota per il Download dell'Eseguibile</div>

@@ -10,7 +10,7 @@ formats:
 
 Source:
 
-- Firmware/GE_VALVE_CAN/ObjectDictionary_CAN_Backups/2024_May
+- Firmware/GE_VALVE_CAN/ObjectDictionary_CAN_Backups/2026_December
 
 Important integration note:
 

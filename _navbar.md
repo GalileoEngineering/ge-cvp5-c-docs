@@ -4,9 +4,9 @@
   - [Changelog v1.1.0](changelog.md)
 
 - **Download**
-  - [Installer Windows v1.1.0](downloads.md#installer-windows-ge_pycan_gui)
+  - [Installer Windows](downloads.md#installer-windows-ge_pycan_gui)
   - [File CANopen EDS/XDD](downloads.md#file-dizionario-oggetti-canopen-edsxdd)
   - [Datasheet PDF](downloads.md#datasheet-ufficiali-hardware)
 
 - **GitHub**
-  - [GE_PyCAN_GUI](https://github.com/gbrgnn/GE_PyCAN_GUI)
+  - [Versioni di PyCanGui](https://github.com/GalileoEngineering/ge-cvp5-c-docs/releases)

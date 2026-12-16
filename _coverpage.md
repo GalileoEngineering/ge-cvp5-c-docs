@@ -12,8 +12,8 @@
 <div class="cover-actions">
   <a class="primary" href="#/README">Documentazione Tecnica</a>
   <a class="secondary" href="#/pycangui-guide">Manuale PyCanGui</a>
-  <a class="primary" href="#/downloads">Download v1.1.0</a>
+  <a class="primary" href="#/downloads">Download</a>
   <a class="secondary" href="#/changelog">Note di Rilascio</a>
 </div>
 
-[Repository GitHub PyCanGui](https://github.com/gbrgnn/GE_PyCAN_GUI)
+[Versioni di PyCanGui](https://github.com/GalileoEngineering/ge-cvp5-c-docs/releases)

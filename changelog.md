@@ -1,13 +1,21 @@
 # Changelog & Note di Rilascio
 
-<span class="badge badge-green">Versione Corrente: v1.1.0</span>
-<span class="badge badge-blue">Ultimo Aggiornamento: Novembre 2026</span>
+<span class="badge badge-green">Versione Corrente: v1.1.1</span>
+<span class="badge badge-blue">Ultimo Aggiornamento: Dicembre 2026</span>
 
 Cronologia dettagliata dell'evoluzione del software **PyCanGui** e degli aggiornamenti della centralina **CVP5**.
 
 ---
 
 ## Software PyCanGui
+
+### Versione 1.1.1 (Dicembre 2026)
+*Dizionario oggetti corretto.*
+
+- **Schermata Dictionary:** ora mostra la revisione 2 del dizionario, con `0x2105` nell'ordine del firmware (3 = mappatura EV1, 4 = mappatura EV2, 5 = frequenza dither). Lettura e scrittura dei parametri dalla GUI usavano gia gli indici corretti.
+- **Installer:** include solo il dizionario in uso e rimuove quelli installati dalle versioni precedenti.
+
+---
 
 ### Versione 1.1.0 (09 Novembre 2026)
 *Aggiornamento per valvole a singolo solenoide, navigazione dizionario e robustezza parametri.*
