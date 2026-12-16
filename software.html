@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PyCanGui Software - Galileo Engineering CVP5-C</title>
+  <meta name="description" content="PyCanGui Windows software for testing and calibrating the CVP5-C with a PEAK PCAN-USB adapter.">
+  <link rel="icon" href="assets/images/app_icon_v2.ico" type="image/x-icon">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+
+  <header class="top-navbar">
+    <div class="brand-group">
+      <a href="index.html">
+        <img src="assets/images/galileo_logo.png" alt="Galileo Engineering" class="brand-logo">
+        <div class="brand-divider"></div>
+        <div>
+          <div class="brand-title">Galileo Engineering</div>
+          <div class="brand-subtitle">CVP5-C CANopen Technical Documentation</div>
+        </div>
+      </a>
+    </div>
+    <nav class="top-nav" aria-label="Site pages">
+      <a href="index.html">Overview</a>
+      <a href="wiring.html">Wiring</a>
+      <a href="software.html" class="active" aria-current="page">Software</a>
+      <a href="canopen-integration.html">CANopen</a>
+      <a href="object-dictionary.html">Object Dictionary</a>
+      <a href="diagnostics.html">Diagnostics</a>
+      <a href="downloads.html">Downloads</a>
+    </nav>
+    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      <span>Menu</span>
+    </button>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <div class="docs-container">
+
+    <aside class="sidebar" id="docSidebar">
+      <div class="sidebar-mobile-header">
+        <span class="sidebar-mobile-title">Documentation Menu</span>
+        <button class="sidebar-close-btn" id="sidebarCloseBtn" aria-label="Close menu">&times;</button>
+      </div>
+
+      <div class="sidebar-pages">
+        <div class="sidebar-section-title">Pages</div>
+        <ul class="sidebar-menu">
+          <li><a href="index.html">Overview</a></li>
+          <li><a href="wiring.html">Wiring</a></li>
+          <li><a href="software.html" class="active">Software</a></li>
+          <li><a href="canopen-integration.html">CANopen</a></li>
+          <li><a href="object-dictionary.html">Object Dictionary</a></li>
+          <li><a href="diagnostics.html">Diagnostics</a></li>
+          <li><a href="downloads.html">Downloads</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-section-title">On this page</div>
+      <ul class="sidebar-menu sidebar-toc">
+        <li><a href="#install">Purpose & Download</a></li>
+        <li><a href="#pcan-compatibility">PEAK PCAN-USB Interface</a></li>
+        <li><a href="#gui-walkthrough">Testing & Calibration Features</a></li>
+      </ul>
+    </aside>
+
+    <main class="content">
+
+      <div class="doc-hero">
+        <h1>PyCanGui Testing & Evaluation Utility</h1>
+        <p class="lead">Windows software to test, evaluate and calibrate the CVP5-C over a PEAK PCAN-USB adapter.</p>
+      </div>
+
+      <section id="install" class="doc-section">
+        <h2>Purpose & Download</h2>
+        <div class="callout">
+          <div class="callout-title">Purpose of Provided Software</div>
+          The PyCanGui desktop software is supplied specifically to <strong>test controller functionalities, perform bench evaluation, and execute verification trials</strong>. It allows commissioning engineers to inspect telemetry, adjust parameters, and verify dynamic behavior before integrating the CVP5-C into a machine PLC network.
+        </div>
+
+        <div class="download-grid">
+          <div class="download-card">
+            <h4>PyCanGui Testing Setup</h4>
+            <p>Windows evaluation package with embedded runtime and bundled PEAK PCAN-Basic drivers for functional testing.</p>
+            <a href="https://github.com/GalileoEngineering/ge-cvp5-c-docs/releases/latest/download/GE_PyCAN_GUI_Setup.exe" class="download-btn">Download Setup (latest version)</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="pcan-compatibility" class="doc-section">
+        <h2>PEAK PCAN-USB Interface</h2>
+        <p>PyCanGui communicates over the CAN bus via the industry-standard <strong>PEAK PCAN-USB</strong> adapter.</p>
+        <p>For hardware specifications, user manuals, and official drivers, visit the official PEAK-System product page:</p>
+        <p><a href="https://www.peak-system.com/PCAN-USB.199.0.html" target="_blank" style="font-weight: 700; color: var(--primary);">PEAK-System PCAN-USB Official Product Page</a></p>
+      </section>
+
+      <section id="gui-walkthrough" class="doc-section">
+        <h2>Testing & Calibration Features</h2>
+        
+        <div class="figure-card">
+          <img src="assets/images/Main.png" alt="PyCanGui Main Screen">
+          <div class="figure-caption">Figure 1 - PyCanGui evaluation dashboard displaying single-channel CVP5-C telemetry and live current chart.</div>
+        </div>
+
+        <div class="figure-card">
+          <img src="assets/images/dictionary.png" alt="SDO Dictionary Explorer">
+          <div class="figure-caption">Figure 2 - Object Dictionary browser for inspecting and editing SDO parameters during bench tests.</div>
+        </div>
+
+        <h4>Dynamic Step Response Evaluation</h4>
+        <p>Used to verify solenoid movement dynamics, rise times, and deceleration ramps:</p>
+
+        <div class="image-grid">
+          <div class="figure-card">
+            <img src="assets/images/Fast_rise_time_test.png" alt="Fast Rise Test">
+            <div class="figure-caption">Figure 3 - Fast rise step test.</div>
+          </div>
+          <div class="figure-card">
+            <img src="assets/images/Fast_fall_time_test.png" alt="Fast Fall Test">
+            <div class="figure-caption">Figure 4 - Fast fall step test.</div>
+          </div>
+        </div>
+
+        <h4>Flow Linearization Curve Editor</h4>
+        <p>10-point curve calibration to compensate for valve spool overlap and non-linear flow rates:</p>
+
+        <div class="figure-card">
+          <img src="assets/images/mapping.png" alt="Flow Mapping Curve">
+          <div class="figure-caption">Figure 5 - 10-point current-to-flow calibration editor.</div>
+        </div>
+
+        <h4>Bus Monitor</h4>
+        <p>Low-level CAN bus frame logger for verifying packet timing and telegram validity:</p>
+
+        <div class="figure-card">
+          <img src="assets/images/Can_bus_packets.png" alt="Bus Packet Monitor">
+          <div class="figure-caption">Figure 6 - CAN bus packet monitor.</div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Corporate Footer matching galileo.engineering -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <img src="assets/images/galileo_logo.png" alt="Galileo Engineering" class="footer-logo">
+        <div class="footer-text">
+          Tutti i diritti riservati &copy; <strong>Galileo Engineering s.r.l.</strong> - Via Cavallotti 16 - 42122 Reggio Emilia - Italy<br>
+          Electronics Division - CVP5-C Series Technical Documentation Portal
+        </div>
+      </div>
+      <div class="footer-right">
+        CANopen&reg; is a registered community trademark of CAN in Automation e.V.
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

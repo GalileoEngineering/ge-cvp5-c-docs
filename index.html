@@ -6,841 +6,94 @@
   <title>Galileo Engineering - CVP5-C CANopen Proportional Valve Controller</title>
   <meta name="description" content="Official technical documentation for Galileo Engineering CVP5-C electronic proportional hydraulic valve controller with CANopen communication.">
   <link rel="icon" href="assets/images/app_icon_v2.ico" type="image/x-icon">
-  <style>
-    :root {
-      --primary: #0f4c92;
-      --primary-dark: #0a3567;
-      --primary-light: #e8f0fe;
-      --accent: #d71920;
-      --text-main: #1e293b;
-      --text-muted: #64748b;
-      --bg-page: #f8fafc;
-      --bg-surface: #ffffff;
-      --border: #e2e8f0;
-      --border-dark: #cbd5e1;
-      --sidebar-width: 280px;
-      --header-height: 64px;
-      --code-bg: #f1f5f9;
-      --warn-bg: #fffbeb;
-      --warn-border: #f59e0b;
-      --note-bg: #f0f7ff;
-      --note-border: #0f4c92;
-      --dev-bg: #f5f3ff;
-      --dev-border: #7c3aed;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
-      font-size: 15px;
-      line-height: 1.6;
-      color: var(--text-main);
-      background-color: var(--bg-page);
-      text-rendering: optimizeLegibility;
-    }
-
-    /* Header */
-    header.top-navbar {
-      position: sticky;
-      top: 0;
-      height: var(--header-height);
-      background: var(--bg-surface);
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 24px;
-      z-index: 1000;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
-    }
-
-    .brand-group {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .brand-logo {
-      height: 42px;
-      width: auto;
-      object-fit: contain;
-    }
-
-    .brand-divider {
-      width: 1px;
-      height: 28px;
-      background: var(--border-dark);
-    }
-
-    .brand-title {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--primary);
-      letter-spacing: -0.01em;
-    }
-
-    .brand-subtitle {
-      font-size: 12px;
-      color: var(--text-muted);
-      font-weight: 500;
-    }
-
-    nav.top-nav {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    nav.top-nav a {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--text-main);
-      text-decoration: none;
-      padding: 8px 14px;
-      border-radius: 6px;
-      transition: background 0.15s, color 0.15s;
-    }
-
-    nav.top-nav a:hover {
-      background: var(--primary-light);
-      color: var(--primary);
-    }
-
-    .version-tag {
-      font-size: 12px;
-      font-weight: 700;
-      background: #e2e8f0;
-      color: #334155;
-      padding: 3px 8px;
-      border-radius: 4px;
-      margin-left: 12px;
-    }
-
-    /* Layout */
-    .docs-container {
-      display: flex;
-      max-width: 1440px;
-      margin: 0 auto;
-      min-height: calc(100vh - var(--header-height));
-    }
-
-    /* Sidebar */
-    aside.sidebar {
-      width: var(--sidebar-width);
-      position: sticky;
-      top: var(--header-height);
-      height: calc(100vh - var(--header-height));
-      overflow-y: auto;
-      padding: 24px 16px 40px;
-      border-right: 1px solid var(--border);
-      background: var(--bg-surface);
-      flex-shrink: 0;
-    }
-
-    .sidebar-section-title {
-      font-size: 11px;
-      text-transform: uppercase;
-      font-weight: 700;
-      color: var(--text-muted);
-      letter-spacing: 0.08em;
-      margin: 20px 0 8px 10px;
-    }
-
-    .sidebar-section-title:first-child {
-      margin-top: 4px;
-    }
-
-    .sidebar-menu {
-      list-style: none;
-    }
-
-    .sidebar-menu li a {
-      display: block;
-      font-size: 13.5px;
-      font-weight: 500;
-      color: #334155;
-      text-decoration: none;
-      padding: 6px 12px;
-      border-radius: 5px;
-      transition: all 0.15s;
-    }
-
-    .sidebar-menu li a:hover {
-      background: var(--primary-light);
-      color: var(--primary);
-    }
-
-    .sidebar-menu li a.active {
-      background: var(--primary);
-      color: #ffffff;
-      font-weight: 600;
-    }
-
-    /* Main Content */
-    main.content {
-      flex: 1;
-      padding: 36px 48px 80px;
-      max-width: 960px;
-      min-width: 0;
-    }
-
-    /* Hero / Document Header */
-    .doc-hero {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 32px;
-      margin-bottom: 32px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
-    }
-
-    .doc-hero h1 {
-      font-size: 28px;
-      font-weight: 800;
-      color: var(--primary);
-      line-height: 1.25;
-      margin-bottom: 12px;
-      letter-spacing: -0.02em;
-    }
-
-    .doc-hero p.lead {
-      font-size: 16px;
-      color: #334155;
-      line-height: 1.6;
-      margin-bottom: 20px;
-    }
-
-    .specs-strip {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 12px;
-      margin-top: 20px;
-    }
-
-    .spec-pill {
-      background: var(--bg-page);
-      border: 1px solid var(--border);
-      padding: 10px 14px;
-      border-radius: 6px;
-    }
-
-    .spec-pill-label {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin-bottom: 4px;
-    }
-
-    .spec-pill-val {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--primary);
-    }
-
-    /* Sections */
-    section.doc-section {
-      margin-bottom: 56px;
-      scroll-margin-top: 80px;
-    }
-
-    h2 {
-      font-size: 22px;
-      font-weight: 700;
-      color: var(--primary);
-      border-bottom: 2px solid var(--border);
-      padding-bottom: 8px;
-      margin: 36px 0 16px;
-      letter-spacing: -0.01em;
-    }
-
-    h3 {
-      font-size: 17px;
-      font-weight: 700;
-      color: #0f172a;
-      margin: 24px 0 10px;
-    }
-
-    h4 {
-      font-size: 15px;
-      font-weight: 700;
-      color: #334155;
-      margin: 18px 0 8px;
-    }
-
-    p {
-      margin-bottom: 14px;
-      color: #334155;
-    }
-
-    ul, ol {
-      margin: 10px 0 18px 24px;
-      color: #334155;
-    }
-
-    li {
-      margin-bottom: 6px;
-    }
-
-    /* Tables */
-    table.data-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 16px 0 24px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      overflow: hidden;
-      font-size: 13.5px;
-    }
-
-    table.data-table th {
-      background: #f1f5f9;
-      color: #0f172a;
-      font-weight: 700;
-      text-align: left;
-      padding: 10px 14px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    table.data-table td {
-      padding: 9px 14px;
-      border-bottom: 1px solid var(--border);
-      vertical-align: top;
-      color: #334155;
-    }
-
-    table.data-table tr:last-child td {
-      border-bottom: none;
-    }
-
-    table.data-table tr:nth-child(even) td {
-      background: #fafbfc;
-    }
-
-    /* Callouts */
-    .callout {
-      padding: 16px 20px;
-      margin: 20px 0;
-      border-left: 4px solid var(--note-border);
-      background: var(--note-bg);
-      border-radius: 0 6px 6px 0;
-    }
-
-    .callout.warning {
-      border-left-color: var(--warn-border);
-      background: var(--warn-bg);
-    }
-
-    .callout.development {
-      border-left-color: var(--dev-border);
-      background: var(--dev-bg);
-    }
-
-    .callout-title {
-      font-weight: 700;
-      font-size: 14px;
-      margin-bottom: 4px;
-      color: #0f172a;
-    }
-
-    .callout.warning .callout-title {
-      color: #92400e;
-    }
-
-    .callout.development .callout-title {
-      color: #5b21b6;
-    }
-
-    /* Code blocks */
-    code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 12.5px;
-      background: var(--code-bg);
-      border: 1px solid var(--border);
-      padding: 2px 6px;
-      border-radius: 4px;
-      color: #0f172a;
-    }
-
-    pre {
-      background: #0f172a;
-      color: #e2e8f0;
-      padding: 16px 20px;
-      border-radius: 6px;
-      overflow-x: auto;
-      margin: 14px 0 20px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 13px;
-      line-height: 1.5;
-    }
-
-    pre code {
-      background: transparent;
-      border: none;
-      padding: 0;
-      color: inherit;
-    }
-
-    /* Figures & Screenshots */
-    .figure-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 12px;
-      margin: 20px 0;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
-    }
-
-    .figure-card img {
-      width: 100%;
-      height: auto;
-      border-radius: 4px;
-      border: 1px solid var(--border);
-      display: block;
-    }
-
-    .figure-caption {
-      font-size: 12.5px;
-      color: var(--text-muted);
-      text-align: center;
-      margin-top: 10px;
-      font-weight: 500;
-    }
-
-    .image-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 16px;
-      margin: 18px 0;
-    }
-
-    /* Technical Manual Cards Grid */
-    .manual-cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
-      gap: 24px;
-      margin: 24px 0 32px;
-    }
-
-    .manual-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 28px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
-      transition: all 0.2s ease;
-    }
-
-    .manual-card:hover {
-      border-color: var(--primary);
-      box-shadow: 0 6px 18px rgba(15, 76, 146, 0.1);
-      transform: translateY(-2px);
-    }
-
-    .manual-badge {
-      display: inline-block;
-      align-self: flex-start;
-      background: var(--primary-light);
-      color: var(--primary);
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding: 4px 10px;
-      border-radius: 4px;
-      margin-bottom: 12px;
-    }
-
-    .manual-card h3 {
-      font-size: 19px;
-      color: var(--primary);
-      margin: 0 0 10px;
-    }
-
-    .manual-card p {
-      font-size: 13.5px;
-      color: var(--text-muted);
-      line-height: 1.55;
-      margin-bottom: 16px;
-    }
-
-    .manual-feature-list {
-      list-style: none;
-      margin: 0 0 24px 0;
-      padding: 0;
-      flex-grow: 1;
-    }
-
-    .manual-feature-list li {
-      font-size: 13px;
-      color: #334155;
-      padding: 4px 0 4px 18px;
-      position: relative;
-      margin-bottom: 2px;
-    }
-
-    .manual-feature-list li::before {
-      content: "-";
-      position: absolute;
-      left: 4px;
-      color: var(--primary);
-      font-weight: 700;
-    }
-
-    .manual-open-btn {
-      display: inline-block;
-      text-align: center;
-      background: var(--primary);
-      color: #ffffff;
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 600;
-      padding: 11px 20px;
-      border-radius: 6px;
-      transition: background 0.15s;
-    }
-
-    .manual-open-btn:hover {
-      background: var(--primary-dark);
-    }
-
-    /* Download Cards */
-    .download-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-      margin: 20px 0;
-    }
-
-    .download-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: border-color 0.15s, box-shadow 0.15s;
-    }
-
-    .download-card:hover {
-      border-color: var(--primary);
-      box-shadow: 0 4px 12px rgba(15, 76, 146, 0.08);
-    }
-
-    .download-card h4 {
-      margin-top: 0;
-      font-size: 15px;
-      color: var(--primary);
-    }
-
-    .download-card p {
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-bottom: 16px;
-    }
-
-    .download-btn {
-      display: inline-block;
-      text-align: center;
-      background: var(--primary);
-      color: #ffffff;
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 9px 16px;
-      border-radius: 5px;
-      transition: background 0.15s;
-    }
-
-    .download-btn:hover {
-      background: var(--primary-dark);
-    }
-
-    .download-btn.secondary {
-      background: var(--bg-page);
-      color: var(--primary);
-      border: 1px solid var(--border-dark);
-    }
-
-    .download-btn.secondary:hover {
-      background: #e2e8f0;
-    }
-
-    /* Corporate Footer */
-    footer.site-footer {
-      background: #0f172a;
-      color: #94a3b8;
-      border-top: 1px solid #1e293b;
-      padding: 32px 24px;
-      font-size: 13px;
-    }
-
-    .footer-inner {
-      max-width: 1440px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
-
-    .footer-left {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .footer-logo {
-      height: 34px;
-      width: auto;
-      filter: brightness(0) invert(1);
-      opacity: 0.85;
-    }
-
-    .footer-text {
-      line-height: 1.5;
-    }
-
-    .footer-text strong {
-      color: #f1f5f9;
-    }
-
-    /* Mobile Menu Toggle Button */
-    .mobile-menu-btn {
-      display: none;
-      align-items: center;
-      gap: 6px;
-      background: var(--bg-page);
-      border: 1px solid var(--border-dark);
-      color: var(--primary);
-      font-size: 13px;
-      font-weight: 700;
-      padding: 7px 12px;
-      border-radius: 6px;
-      cursor: pointer;
-      transition: background 0.15s, border-color 0.15s;
-    }
-
-    .mobile-menu-btn:hover {
-      background: var(--primary-light);
-      border-color: var(--primary);
-    }
-
-    /* Mobile Sidebar Header & Backdrop */
-    .sidebar-mobile-header {
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 12px;
-      margin-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .sidebar-mobile-title {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--primary);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .sidebar-close-btn {
-      background: none;
-      border: none;
-      font-size: 22px;
-      line-height: 1;
-      color: var(--text-muted);
-      cursor: pointer;
-      padding: 2px 6px;
-      border-radius: 4px;
-    }
-
-    .sidebar-close-btn:hover {
-      color: var(--primary);
-      background: var(--code-bg);
-    }
-
-    .sidebar-backdrop {
-      display: none;
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: rgba(15, 23, 42, 0.45);
-      backdrop-filter: blur(2px);
-      z-index: 1100;
-      opacity: 0;
-      transition: opacity 0.25s ease;
-    }
-
-    .sidebar-backdrop.open {
-      display: block;
-      opacity: 1;
-    }
-
-    @media (max-width: 960px) {
-      .mobile-menu-btn {
-        display: inline-flex;
-      }
-
-      nav.top-nav {
-        display: none;
-      }
-
-      aside.sidebar {
-        display: block;
-        position: fixed;
-        top: 0;
-        left: 0;
-        bottom: 0;
-        width: 300px;
-        max-width: 85vw;
-        height: 100vh;
-        background: var(--bg-surface);
-        border-right: 1px solid var(--border);
-        box-shadow: 4px 0 24px rgba(0, 0, 0, 0.15);
-        transform: translateX(-100%);
-        transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-        z-index: 1200;
-        overflow-y: auto;
-        -webkit-overflow-scrolling: touch;
-        padding: 20px 16px 40px;
-      }
-
-      aside.sidebar.open {
-        transform: translateX(0);
-      }
-
-      .sidebar-mobile-header {
-        display: flex;
-      }
-
-      main.content {
-        padding: 24px 20px 60px;
-        max-width: 100%;
-      }
-    }
-
-    @media (max-width: 520px) {
-      .brand-subtitle { display: none; }
-      .brand-title { font-size: 15px; }
-      .brand-logo { height: 34px; }
-      header.top-navbar { padding: 0 14px; }
-    }
-  </style>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script>
+    // Sections that moved to their own page: keep old bookmarks working
+    const moved = {
+      "#dimensions": "wiring.html#dimensions",
+      "#connectors": "wiring.html#connectors",
+      "#connections": "wiring.html#connections",
+      "#power-notes": "wiring.html#power-notes",
+      "#pycangui": "software.html",
+      "#pcan-compatibility": "software.html#pcan-compatibility",
+      "#gui-walkthrough": "software.html#gui-walkthrough",
+      "#manuals": "canopen-integration.html",
+      "#downloads": "downloads.html"
+    };
+    if (moved[location.hash]) location.replace(moved[location.hash]);
+  </script>
 </head>
 <body>
 
-  <!-- Top Sticky Navigation Bar -->
   <header class="top-navbar">
     <div class="brand-group">
-      <img src="assets/images/galileo_logo.png" alt="Galileo Engineering" class="brand-logo">
-      <div class="brand-divider"></div>
-      <div>
-        <div class="brand-title">Galileo Engineering</div>
-        <div class="brand-subtitle">CVP5-C CANopen Technical Documentation</div>
-      </div>
+      <a href="index.html">
+        <img src="assets/images/galileo_logo.png" alt="Galileo Engineering" class="brand-logo">
+        <div class="brand-divider"></div>
+        <div>
+          <div class="brand-title">Galileo Engineering</div>
+          <div class="brand-subtitle">CVP5-C CANopen Technical Documentation</div>
+        </div>
+      </a>
     </div>
-    <div style="display: flex; align-items: center; gap: 10px;">
-      <nav class="top-nav">
-        <a href="#overview">Overview</a>
-        <a href="#specs">Specifications</a>
-        <a href="#connections">Connections</a>
-        <a href="#pycangui">Evaluation Tool</a>
-        <a href="canopen-protocol.html">CANopen Protocol</a>
-        <a href="distributor-manual.html">Integration Manual</a>
-        <a href="#manuals">Technical Manuals</a>
-        <a href="#downloads">Downloads</a>
-        <span class="version-tag">CVP5-C</span>
-      </nav>
-      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu">
+    <nav class="top-nav" aria-label="Site pages">
+      <a href="index.html" class="active" aria-current="page">Overview</a>
+      <a href="wiring.html">Wiring</a>
+      <a href="software.html">Software</a>
+      <a href="canopen-integration.html">CANopen</a>
+      <a href="object-dictionary.html">Object Dictionary</a>
+      <a href="diagnostics.html">Diagnostics</a>
+      <a href="downloads.html">Downloads</a>
+    </nav>
+    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <line x1="3" y1="6" x2="21" y2="6"></line>
           <line x1="3" y1="12" x2="21" y2="12"></line>
           <line x1="3" y1="18" x2="21" y2="18"></line>
         </svg>
-        <span>Menu</span>
-      </button>
-    </div>
+      <span>Menu</span>
+    </button>
   </header>
 
-  <!-- Mobile Sidebar Backdrop -->
   <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
 
-  <!-- Main Container -->
   <div class="docs-container">
 
-    <!-- Left Sticky Sidebar -->
     <aside class="sidebar" id="docSidebar">
       <div class="sidebar-mobile-header">
         <span class="sidebar-mobile-title">Documentation Menu</span>
         <button class="sidebar-close-btn" id="sidebarCloseBtn" aria-label="Close menu">&times;</button>
       </div>
 
-      <div class="sidebar-section-title">Navigation Portals</div>
-      <ul class="sidebar-menu">
-        <li><a href="index.html">CVP5-C Product Overview</a></li>
-        <li><a href="canopen-protocol.html">CANopen Protocol Specification</a></li>
-        <li><a href="distributor-manual.html">Distributor Integration Manual</a></li>
-        <li><a href="#downloads">Downloads & Files</a></li>
-      </ul>
+      <div class="sidebar-pages">
+        <div class="sidebar-section-title">Pages</div>
+        <ul class="sidebar-menu">
+          <li><a href="index.html" class="active">Overview</a></li>
+          <li><a href="wiring.html">Wiring</a></li>
+          <li><a href="software.html">Software</a></li>
+          <li><a href="canopen-integration.html">CANopen</a></li>
+          <li><a href="object-dictionary.html">Object Dictionary</a></li>
+          <li><a href="diagnostics.html">Diagnostics</a></li>
+          <li><a href="downloads.html">Downloads</a></li>
+        </ul>
+      </div>
 
-      <div class="sidebar-section-title">CVP5-C Overview</div>
-      <ul class="sidebar-menu">
-        <li><a href="#overview">1. General Description</a></li>
-        <li><a href="#key-features">2. Key Features</a></li>
-        <li><a href="#specs">3. Technical Specifications</a></li>
-        <li><a href="#dimensions">4. Physical Dimensions</a></li>
-      </ul>
-
-      <div class="sidebar-section-title">Electrical & Wiring</div>
-      <ul class="sidebar-menu">
-        <li><a href="#connectors">5. Connector Options</a></li>
-        <li><a href="#connections">6. Electrical Connections & Pinout</a></li>
-        <li><a href="#power-notes">7. Power Supply & Filtering Notes</a></li>
-      </ul>
-
-      <div class="sidebar-section-title">Evaluation Software</div>
-      <ul class="sidebar-menu">
-        <li><a href="#pycangui">8. PyCanGui Testing Utility</a></li>
-        <li><a href="#pcan-compatibility">8.1 PEAK PCAN-USB Interface</a></li>
-        <li><a href="#gui-walkthrough">8.2 Test & Calibration Workflows</a></li>
-      </ul>
-
-      <div class="sidebar-section-title">Development Roadmap</div>
-      <ul class="sidebar-menu">
-        <li><a href="#roadmap">9. Dual-Output & Digital I/O</a></li>
-      </ul>
-
-      <div class="sidebar-section-title">Technical Manuals</div>
-      <ul class="sidebar-menu">
-        <li><a href="#manuals">10. Dedicated Technical Guides</a></li>
-        <li><a href="canopen-protocol.html">CANopen Protocol Manual &rarr;</a></li>
-        <li><a href="distributor-manual.html">Distributor Integration Manual &rarr;</a></li>
-      </ul>
-
-      <div class="sidebar-section-title">Downloads</div>
-      <ul class="sidebar-menu">
-        <li><a href="#downloads">11. Official Datasheet & Files</a></li>
+      <div class="sidebar-section-title">On this page</div>
+      <ul class="sidebar-menu sidebar-toc">
+        <li><a href="#start">Where to Start</a></li>
+        <li><a href="#overview">General Description</a></li>
+        <li><a href="#key-features">Key Features</a></li>
+        <li><a href="#specs">Technical Specifications</a></li>
+        <li><a href="#roadmap">Product Development Roadmap</a></li>
       </ul>
     </aside>
 
-    <!-- Main Content Area -->
     <main class="content">
 
-      <!-- Hero Header -->
       <div class="doc-hero">
         <h1>CVP5-C Electronic Hydraulic Driver</h1>
         <p class="lead">Compact and efficient electronic regulator designed for precision control of proportional valve solenoids with standard CANopen communication and Zephyr RTOS.</p>
-        
+
         <div class="specs-strip">
           <div class="spec-pill">
             <div class="spec-pill-label">Supply Voltage</div>
@@ -865,16 +118,62 @@
         </div>
       </div>
 
-      <!-- Section: General Description -->
+      <section id="start" class="doc-section">
+        <h2>Where to Start</h2>
+        <div class="manual-cards-grid">
+          <div class="manual-card">
+            <div>
+              <h3>Wire the controller</h3>
+              <p>Connector options, M12 pinout, power supply and dimensions.</p>
+            </div>
+            <a href="wiring.html" class="manual-open-btn">Wiring</a>
+          </div>
+          <div class="manual-card">
+            <div>
+              <h3>Test it with PyCanGui</h3>
+              <p>Windows software for bench tests and calibration with a PEAK PCAN-USB adapter.</p>
+            </div>
+            <a href="software.html" class="manual-open-btn">Software</a>
+          </div>
+          <div class="manual-card">
+            <div>
+              <h3>Integrate it in your master</h3>
+              <p>Start-up sequence, PDO and SDO telegrams, current scaling, Node-ID and sample code.</p>
+            </div>
+            <a href="canopen-integration.html" class="manual-open-btn">CANopen</a>
+          </div>
+          <div class="manual-card">
+            <div>
+              <h3>Look up a parameter</h3>
+              <p>Full SDO object dictionary, with the EDS and XDD files.</p>
+            </div>
+            <a href="object-dictionary.html" class="manual-open-btn">Object Dictionary</a>
+          </div>
+          <div class="manual-card">
+            <div>
+              <h3>Read a fault</h3>
+              <p>Status LED, TPDO2 fault bits and safety rules for the master.</p>
+            </div>
+            <a href="diagnostics.html" class="manual-open-btn">Diagnostics</a>
+          </div>
+          <div class="manual-card">
+            <div>
+              <h3>Get the files</h3>
+              <p>Installer, datasheet, EDS and XDD files, release notes.</p>
+            </div>
+            <a href="downloads.html" class="manual-open-btn">Downloads</a>
+          </div>
+        </div>
+      </section>
+
       <section id="overview" class="doc-section">
-        <h2>1. General Description</h2>
+        <h2>General Description</h2>
         <p>The <strong>CVP5-C</strong> Proportional Valve Controller is a compact and efficient electronic regulator designed for precision control of proportional valve solenoids. This controller seamlessly integrates with the <strong>CANopen</strong> communication protocol and the <strong>Zephyr RTOS</strong> for robust performance and control, catering to a wide range of mobile and industrial hydraulic applications.</p>
         <p>CVP5-C comes in a small and compact form factor available with standard <strong>M12 connector</strong> (rated <strong>IP67</strong> for dust and water ingress protection) or with standard <strong>DIN EN 175301-803</strong> connector, making it a versatile solution for harsh environments.</p>
       </section>
 
-      <!-- Section: Key Features -->
       <section id="key-features" class="doc-section">
-        <h2>2. Key Features</h2>
+        <h2>Key Features</h2>
         <ul>
           <li><strong>Robust Design:</strong> Built to withstand harsh environments, the CVP5-C features protection against power supply polarity inversion and solenoid short circuits (5 ms detection time), ensuring longevity and reliability in demanding conditions.</li>
           <li><strong>Compact Form Factor:</strong> The compact design enables easy installation and integration into a wide range of applications without consuming excessive space.</li>
@@ -886,9 +185,8 @@
         </ul>
       </section>
 
-      <!-- Section: Technical Specifications -->
       <section id="specs" class="doc-section">
-        <h2>3. Technical Specifications</h2>
+        <h2>Technical Specifications</h2>
         
         <table class="data-table">
           <thead>
@@ -993,251 +291,11 @@
         </table>
       </section>
 
-      <!-- Section: Dimensions -->
-      <section id="dimensions" class="doc-section">
-        <h2>4. Physical Dimensions</h2>
-        <p>The CVP5-C is packaged in an ultra-compact ruggedized plastic enclosure engineered for direct mounting onto hydraulic valve bodies or manifolds:</p>
-        <ul>
-          <li><strong>Overall Length:</strong> 77.0 mm</li>
-          <li><strong>Overall Width:</strong> 38.0 mm</li>
-          <li><strong>Overall Height:</strong> 40.5 mm</li>
-          <li><strong>Mounting Hole Pitch:</strong> 62.5 mm</li>
-          <li><strong>Connector Centerline Offset:</strong> 20.0 mm</li>
-          <li><strong>Total Weight:</strong> 100 grams</li>
-        </ul>
-      </section>
-
-      <!-- Section: Connector Options -->
-      <section id="connectors" class="doc-section">
-        <h2>5. Connector Options</h2>
-        <p>To accommodate diverse mobile hydraulic and industrial machine architectures, the CVP5-C is offered in two standardized connector configurations:</p>
-
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th>Connector Type</th>
-              <th>Protection Rating</th>
-              <th>Application Target</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>M12 4-Pole Circular (A-Coded)</strong></td>
-              <td><strong>IP67</strong> (Dust-tight, temporary water immersion)</td>
-              <td>Heavy mobile machinery, agricultural equipment, off-highway construction vehicles.</td>
-            </tr>
-            <tr>
-              <td><strong>DIN EN 175301-803 (Form A / Hirschmann ISO 4400)</strong></td>
-              <td><strong>IP65</strong> (Dust-tight, water spray protection)</td>
-              <td>Stationary industrial hydraulics, standard valve coils, factory automation benches.</td>
-            </tr>
-          </tbody>
-        </table>
-      </section>
-
-      <!-- Section: Electrical Connections -->
-      <section id="connections" class="doc-section">
-        <h2>6. Electrical Connections & Pinout (M12)</h2>
-        <p>For the M12 circular connector variant, wiring must follow the standard 4-pin A-coded configuration:</p>
-
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th style="width: 15%;">Pin</th>
-              <th style="width: 20%;">Wire Color</th>
-              <th style="width: 25%;">Signal Name</th>
-              <th>Description</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>PIN 1</strong></td>
-              <td>BROWN</td>
-              <td>+Vdc Supply</td>
-              <td>Positive power supply (12 - 30 Vdc)</td>
-            </tr>
-            <tr>
-              <td><strong>PIN 2</strong></td>
-              <td>WHITE</td>
-              <td>CAN +</td>
-              <td>CANopen differential high line (CAN_H)</td>
-            </tr>
-            <tr>
-              <td><strong>PIN 3</strong></td>
-              <td>BLUE</td>
-              <td>0V Ground (GND)</td>
-              <td>System common power ground</td>
-            </tr>
-            <tr>
-              <td><strong>PIN 4</strong></td>
-              <td>BLACK</td>
-              <td>CAN -</td>
-              <td>CANopen differential low line (CAN_L)</td>
-            </tr>
-          </tbody>
-        </table>
-
-        <div class="callout">
-          <div class="callout-title">Internal Ground Marking</div>
-          The GND pin is otherwise marked as pin 4 inside the controller circuit.
-        </div>
-      </section>
-
-      <!-- Section: Power Supply & Filtering Notes -->
-      <section id="power-notes" class="doc-section">
-        <h2>7. Power Supply & Filtering Notes</h2>
-        <ul>
-          <li><strong>Voltage Range:</strong> The power supply voltage must be strictly within the 12 to 30 Vdc range.</li>
-          <li><strong>Filtering Requirement:</strong> It is necessary to power the system with rectified and filtered voltage. The maximum allowable rectified and filtered ripple voltage is 10%.</li>
-          <li><strong>Electrolytic Capacitor:</strong> The use of a <strong>4700 uF / 35V electrolytic capacitor</strong> is recommended in order to filter the power voltage supply and stabilize high-frequency current switching.</li>
-          <li><strong>Coil Voltage Margin:</strong> The electronic controller can drive valves with coils powered at 12 Vdc or 24 Vdc. To ensure the nominal maximum current value of the coil, the voltage supply of the controller must exceed the nominal voltage supply of the coil valve by at least 1.5 V.</li>
-          <li><strong>Calibration:</strong> The controller is factory-calibrated to suit a wide spectrum of solenoid valves. Specialized applications may necessitate fine-tuning of PID gains and current mapping to align with specific coil inductance and resistance characteristics.</li>
-        </ul>
-      </section>
-
-      <!-- Section: Evaluation Software (PyCanGui) -->
-      <section id="pycangui" class="doc-section">
-        <h2>8. PyCanGui Testing & Evaluation Utility</h2>
-        
-        <div class="callout">
-          <div class="callout-title">Purpose of Provided Software</div>
-          The PyCanGui desktop software is supplied specifically to <strong>test controller functionalities, perform bench evaluation, and execute verification trials</strong>. It allows commissioning engineers to inspect telemetry, adjust parameters, and verify dynamic behavior before integrating the CVP5-C into a machine PLC network.
-        </div>
-
-        <div id="pcan-compatibility">
-          <h3>8.1 PEAK PCAN-USB Interface Compatibility</h3>
-          <p>PyCanGui communicates over the CAN bus via the industry-standard <strong>PEAK PCAN-USB</strong> adapter.</p>
-          <p>For hardware specifications, user manuals, and official drivers, visit the official PEAK-System product page:</p>
-          <p><a href="https://www.peak-system.com/PCAN-USB.199.0.html" target="_blank" style="font-weight: 700; color: var(--primary);">PEAK-System PCAN-USB Official Product Page</a></p>
-        </div>
-
-        <div id="gui-walkthrough">
-          <h3>8.2 Testing & Calibration Features</h3>
-          
-          <div class="figure-card">
-            <img src="assets/images/Main.png" alt="PyCanGui Main Screen">
-            <div class="figure-caption">Figure 1 - PyCanGui evaluation dashboard displaying single-channel CVP5-C telemetry and live current chart.</div>
-          </div>
-
-          <div class="figure-card">
-            <img src="assets/images/dictionary.png" alt="SDO Dictionary Explorer">
-            <div class="figure-caption">Figure 2 - Object Dictionary browser for inspecting and editing SDO parameters during bench tests.</div>
-          </div>
-
-          <h4>Dynamic Step Response Evaluation</h4>
-          <p>Used to verify solenoid movement dynamics, rise times, and deceleration ramps:</p>
-
-          <div class="image-grid">
-            <div class="figure-card">
-              <img src="assets/images/Fast_rise_time_test.png" alt="Fast Rise Test">
-              <div class="figure-caption">Figure 3 - Fast rise step test.</div>
-            </div>
-            <div class="figure-card">
-              <img src="assets/images/Fast_fall_time_test.png" alt="Fast Fall Test">
-              <div class="figure-caption">Figure 4 - Fast fall step test.</div>
-            </div>
-          </div>
-
-          <h4>Flow Linearization Curve Editor</h4>
-          <p>10-point curve calibration to compensate for valve spool overlap and non-linear flow rates:</p>
-
-          <div class="figure-card">
-            <img src="assets/images/mapping.png" alt="Flow Mapping Curve">
-            <div class="figure-caption">Figure 5 - 10-point current-to-flow calibration editor.</div>
-          </div>
-
-          <h4>Bus Monitor</h4>
-          <p>Low-level CAN bus frame logger for verifying packet timing and telegram validity:</p>
-
-          <div class="figure-card">
-            <img src="assets/images/Can_bus_packets.png" alt="Bus Packet Monitor">
-            <div class="figure-caption">Figure 6 - CAN bus packet monitor.</div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Section: Development Roadmap -->
       <section id="roadmap" class="doc-section">
-        <h2>9. Product Development Roadmap</h2>
+        <h2>Product Development Roadmap</h2>
         <div class="callout development">
           <div class="callout-title">Version Currently in Development</div>
           <p>An expanded hardware version featuring <strong>2 PID proportional outputs</strong> (for bidirectional or dual valve control) and <strong>2 digital ON/OFF outputs</strong> is currently under active development at Galileo Engineering.</p>
-        </div>
-      </section>
-
-      <!-- Section: Technical Manuals Portals (In Fondo) -->
-      <section id="manuals" class="doc-section">
-        <h2>10. Technical Manuals & Integration Guides</h2>
-        
-        <p>Complete communication profiles, object dictionaries, and master implementation guides are available in dedicated technical documentation portals:</p>
-
-        <div class="manual-cards-grid">
-          <div class="manual-card">
-            <div>
-              <div class="manual-badge">Protocol Reference</div>
-              <h3>CANopen Protocol Specification</h3>
-              <p>Comprehensive CiA 301 / CiA 408 communication profile for the CVP5-C proportional valve controller. Includes real-time PDO mapping (RPDO1, TPDO1, TPDO2), complete SDO Object Dictionary with all index and sub-index parameters, 3-color RGB LED diagnostics, and raw bus telegram examples.</p>
-              <ul class="manual-feature-list">
-                <li>CiA 301 / 408 standard communication profiles</li>
-                <li>RPDO1 setpoint & TPDO1/2 feedback mapping</li>
-                <li>Complete 0x1000 - 0x6441 SDO Object Dictionary</li>
-                <li>RGB status LED & fault code tables</li>
-                <li>Expedited SDO telegram examples</li>
-              </ul>
-            </div>
-            <a href="canopen-protocol.html" class="manual-open-btn">Open CANopen Protocol Manual &rarr;</a>
-          </div>
-
-          <div class="manual-card">
-            <div>
-              <div class="manual-badge">Distributor & OEM Guide</div>
-              <h3>Distributor Integration Manual</h3>
-              <p>Distributor-facing engineering guide for developers and OEMs creating a custom CANopen master PLC driver or embedded controller without PyCanGui. Includes master startup sequencing, real-time bus timing, mathematical current scaling equations, SDO commissioning flows, CiA 305 LSS Node-ID configuration, safety watchdog rules, and ready-to-run Python and ANSI C driver implementations.</p>
-              <ul class="manual-feature-list">
-                <li>Master startup checklist & timing sequence</li>
-                <li>Current reference scaling formulas (8-bit / 16-bit)</li>
-                <li>SDO parameter commissioning & flash storage</li>
-                <li>CiA 305 Layer Setting Services (LSS) procedures</li>
-                <li>Continuous safety watchdog & fault handling rules</li>
-                <li>Ready-to-use Python and ANSI C driver code</li>
-              </ul>
-            </div>
-            <a href="distributor-manual.html" class="manual-open-btn">Open Distributor Integration Manual &rarr;</a>
-          </div>
-        </div>
-      </section>
-
-      <!-- Section: Downloads -->
-      <section id="downloads" class="doc-section">
-        <h2>11. Downloads & Documentation Files</h2>
-        
-        <div class="download-grid">
-          <div class="download-card">
-            <h4>Official CVP5-C Datasheet</h4>
-            <p>Official Galileo Engineering CVP5-C-M12 PDF technical datasheet with full ratings, dimensions, and connection diagrams.</p>
-            <a href="assets/downloads/datasheets/CVP5-C-M12_Datasheet.pdf" target="_blank" class="download-btn">Download Datasheet (PDF)</a>
-          </div>
-
-          <div class="download-card">
-            <h4>PyCanGui Testing Setup</h4>
-            <p>Windows evaluation package with embedded runtime and bundled PEAK PCAN-Basic drivers for functional testing.</p>
-            <a href="https://github.com/GalileoEngineering/ge-cvp5-c-docs/releases/latest/download/GE_PyCAN_GUI_Setup.exe" class="download-btn">Download Setup (latest version)</a>
-          </div>
-
-          <div class="download-card">
-            <h4>CANopen Master Files (EDS)</h4>
-            <p>Electronic Data Sheet (CiA 306) and XML device descriptions for importing CVP5-C into Codesys, TwinCAT, or PLC masters. <strong>Revision 2, 15 December 2026: replace any file downloaded earlier</strong> (object 0x2105 was listed in the wrong order).</p>
-            <a href="assets/downloads/canopen/CVP5C_CANopen_ObjectDictionary.eds" download class="download-btn secondary">Download EDS File</a>
-          </div>
-
-          <div class="download-card">
-            <h4>Technical Documentation Portals</h4>
-            <p>Direct access to dedicated technical manuals for protocol reference and master controller integration.</p>
-            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-              <a href="canopen-protocol.html" class="download-btn secondary" style="flex: 1;">CANopen Reference</a>
-              <a href="distributor-manual.html" class="download-btn secondary" style="flex: 1;">Distributor Manual</a>
-            </div>
-          </div>
         </div>
       </section>
 
@@ -1260,67 +318,6 @@
     </div>
   </footer>
 
-  <script>
-    // Smooth scrolling & active link highlighting
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-      anchor.addEventListener('click', function(e) {
-        const target = document.querySelector(this.getAttribute('href'));
-        if (target) {
-          e.preventDefault();
-          target.scrollIntoView({ behavior: 'smooth' });
-        }
-      });
-    });
-
-    const sections = document.querySelectorAll('section.doc-section, div[id="pcan-compatibility"], div[id="gui-walkthrough"]');
-    const navLinks = document.querySelectorAll('aside.sidebar a');
-
-    window.addEventListener('scroll', () => {
-      let current = '';
-      sections.forEach(section => {
-        const sectionTop = section.offsetTop - 120;
-        if (window.pageYOffset >= sectionTop) {
-          current = section.getAttribute('id');
-        }
-      });
-
-      navLinks.forEach(link => {
-        link.classList.remove('active');
-        if (link.getAttribute('href') === '#' + current) {
-          link.classList.add('active');
-        }
-      });
-    });
-
-    // Mobile sidebar toggle logic
-    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-    const sidebarCloseBtn = document.getElementById('sidebarCloseBtn');
-    const docSidebar = document.getElementById('docSidebar');
-    const sidebarBackdrop = document.getElementById('sidebarBackdrop');
-
-    function toggleMobileMenu() {
-      const isOpen = docSidebar.classList.toggle('open');
-      sidebarBackdrop.classList.toggle('open', isOpen);
-      document.body.style.overflow = isOpen ? 'hidden' : '';
-    }
-
-    function closeMobileMenu() {
-      if (docSidebar) docSidebar.classList.remove('open');
-      if (sidebarBackdrop) sidebarBackdrop.classList.remove('open');
-      document.body.style.overflow = '';
-    }
-
-    if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', toggleMobileMenu);
-    if (sidebarCloseBtn) sidebarCloseBtn.addEventListener('click', closeMobileMenu);
-    if (sidebarBackdrop) sidebarBackdrop.addEventListener('click', closeMobileMenu);
-
-    document.querySelectorAll('aside.sidebar a').forEach(link => {
-      link.addEventListener('click', () => {
-        if (window.innerWidth <= 960) {
-          closeMobileMenu();
-        }
-      });
-    });
-  </script>
+  <script src="assets/js/site.js"></script>
 </body>
 </html>
